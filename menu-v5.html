@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ปอกใส่ปาก - ผลไม้พร้อมทาน</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <style>
+        :root {
+            --c-primary: #DE7272;
+            --c-peach: #FFCA88;
+            --c-butter: #FFF6A9;
+            --c-mint: #B4E4D6;
+            --c-bg: #FCFBF7;
+            --c-card: #FFFFFF;
+            --c-text: #2D2D2D;
+            --c-sub: #757575;
+            --c-border: #EFE8DC;
+            --radius-sm: 8px;
+            --radius-md: 14px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Sarabun', sans-serif; font-size: 14px; }
+        body { background-color: var(--c-bg); color: var(--c-text); line-height: 1.6; padding-bottom: 120px; font-size: 15px; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px 16px; width: 100%; }
+
+        .brand-header { text-align: center; padding: 10px 0 16px; }
+        .brand-logo {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto -10px auto;
+            filter: drop-shadow(0 4px 10px rgba(222, 114, 114, 0.22));
+            transition: transform 0.2s ease;
+        }
+        .brand-logo:hover { transform: scale(1.05); }
+        .brand-header h1 { font-family: 'Prompt', sans-serif; font-size: 42px; font-weight: 700; color: var(--c-primary); line-height: 1.2; }
+        .brand-header .slogan { font-family: 'Prompt', sans-serif; font-size: 20px; font-weight: 500; color: var(--c-text); margin-top: 6px; }
+
+        .market-notice {
+            background: #ffffff; border: 2px solid var(--c-peach); border-radius: var(--radius-md);
+            padding: 12px 16px; margin: 14px auto 20px auto; text-align: center; max-width: 780px;
+            box-shadow: 0 4px 14px rgba(222, 114, 114, 0.08);
+        }
+        .notice-line { line-height: 1.7; font-size: 14px; color: var(--c-sub); }
+
+        .category-filter-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            padding: 6px 2px 16px 2px;
+            margin-bottom: 16px;
+        }
+        .filter-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            border: 1.5px solid var(--c-border);
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--c-text);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            user-select: none;
+        }
+        .filter-pill.active {
+            background: var(--c-primary);
+            color: #ffffff;
+            border-color: var(--c-primary);
+            font-weight: 600;
+            box-shadow: 0 3px 8px rgba(222, 114, 114, 0.25);
+        }
+
+        .duo-banner-card {
+            background: #ffffff; border: 2px solid var(--c-mint); border-radius: var(--radius-md);
+            padding: 16px 20px; margin-bottom: 16px; display: flex; justify-content: space-between;
+            align-items: center; gap: 12px; box-shadow: 0 2px 10px rgba(180, 228, 214, 0.3);
+        }
+        .duo-banner-title { font-size: 17px; font-weight: 700; color: var(--c-primary); font-family: 'Prompt', sans-serif; }
+        .duo-banner-desc { font-size: 13.5px; color: var(--c-sub); margin-top: 2px; }
+        .duo-banner-price { font-size: 15px; font-weight: 700; color: #b74848; margin-top: 2px; }
+        .btn-duo-open {
+            background: var(--c-mint); color: #1a4f43; border: none; border-radius: var(--radius-sm);
+            padding: 10px 18px; font-size: 14.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+        }
+        .btn-duo-open:hover { background: #9edbca; }
+
+        .duo-cart-item {
+            background: #ffffff; border: 1px solid var(--c-border); border-left: 4px solid var(--c-mint);
+            border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 8px; display: flex;
+            justify-content: space-between; align-items: center;
+        }
+        .duo-cart-title { font-size: 14.5px; font-weight: 600; color: var(--c-text); }
+        .duo-cart-sub { font-size: 14px; color: var(--c-primary); font-weight: 700; }
+        .btn-duo-delete {
+            background: #ffffff; border: 1px solid var(--c-border); color: #c45858;
+            border-radius: 4px; padding: 4px 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+        }
+
+        .category-title {
+            font-size: 17px; font-weight: 700; color: var(--c-primary); margin: 24px 0 12px;
+            display: flex; align-items: center; gap: 10px; font-family: 'Prompt', sans-serif;
+        }
+        .category-title::after { content: ''; flex: 1; height: 1.5px; background: var(--c-border); }
+
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px; }
+        @media (max-width: 480px) {
+            .product-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .brand-header h1 { font-size: 32px; }
+            .brand-header .slogan { font-size: 16px; }
+        }
+
+        .product-card {
+            background: var(--c-card); border-radius: var(--radius-md); border: 1px solid var(--c-border);
+            padding: 14px; display: flex; flex-direction: column; justify-content: space-between;
+            min-height: 160px; transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .product-card:hover { border-color: var(--c-peach); box-shadow: 0 4px 12px rgba(255, 202, 136, 0.2); }
+        .product-card.disabled { opacity: 0.6; background: #fafafa; }
+
+        .product-title { font-size: 15px; font-weight: 600; color: var(--c-text); line-height: 1.35; }
+        .product-price { color: var(--c-primary); font-weight: 700; font-size: 15px; margin-top: 3px; }
+        .product-desc { font-size: 13px; color: var(--c-sub); margin-top: 3px; line-height: 1.4; }
+        
+        .stock-tag { font-size: 12px; margin-top: 5px; font-weight: 600; display: inline-block; }
+        .stock-tag.in { color: #2e7d32; }
+        .stock-tag.out { color: #888888; }
+
+        .qty-controls { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 12px; gap: 6px; }
+        .qty-btn {
+            width: 32px; height: 32px; border-radius: var(--radius-sm); border: 1px solid var(--c-border);
+            background: var(--c-butter); color: #5a4b10; font-weight: 700; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;
+        }
+        .qty-number { font-size: 15px; font-weight: 600; text-align: center; flex: 1; }
+        .btn-select-init {
+            background: var(--c-primary); color: #ffffff; border: none; border-radius: var(--radius-sm);
+            padding: 8px 12px; font-size: 14px; font-weight: 600; cursor: pointer; width: 100%; text-align: center;
+        }
+        .btn-select-init:disabled { background: #dcd6cc; color: #888888; cursor: not-allowed; }
+
+        .sauce-summary-box {
+            background: #fffdf2; border-radius: var(--radius-sm); padding: 8px 10px;
+            margin-top: 10px; font-size: 13px; border: 1px solid var(--c-butter);
+        }
+        .sauce-item-row { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; }
+        .sauce-change-btn {
+            background: #ffffff; border: 1px solid var(--c-border); padding: 2px 8px;
+            border-radius: 4px; font-size: 12px; color: var(--c-primary); cursor: pointer; font-weight: 600;
+        }
+
+        .delivery-section {
+            background: var(--c-card); border-radius: var(--radius-md); border: 1px solid var(--c-border);
+            padding: 20px; margin: 30px auto 0 auto; max-width: 760px;
+        }
+        .delivery-section h3 { font-size: 18px; font-weight: 700; color: var(--c-primary); margin-bottom: 14px; font-family: 'Prompt', sans-serif; }
+        .form-row { margin-bottom: 14px; }
+        .form-row label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+        .form-row input, .form-row textarea {
+            width: 100%; border: 1.5px solid var(--c-border); border-radius: var(--radius-sm);
+            padding: 10px 12px; font-size: 14.5px; background: #fff;
+        }
+        .form-row input:focus, .form-row textarea:focus { outline: none; border-color: var(--c-primary); }
+
+        .store-policy {
+            margin: 24px auto 0 auto; padding: 14px 16px; font-size: 13.5px;
+            color: var(--c-sub); line-height: 1.8; text-align: center; max-width: 760px;
+        }
+
+        .floating-cart-bar {
+            position: fixed; bottom: 0; left: 0; width: 100%; background: #ffffff;
+            border-top: 1.5px solid var(--c-border); padding: 12px 18px; box-shadow: 0 -4px 15px rgba(0,0,0,0.06); z-index: 99;
+        }
+        .cart-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .cart-price-sum { font-size: 20px; font-weight: 700; color: var(--c-primary); }
+        .btn-confirm-order {
+            background: var(--c-primary); color: #fff; border: none; border-radius: var(--radius-sm);
+            padding: 11px 24px; font-size: 15px; font-weight: 600; cursor: pointer;
+        }
+        .btn-confirm-order:disabled { background: #dcd6cc; cursor: not-allowed; }
+
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none;
+            justify-content: center; align-items: center; z-index: 1000; padding: 16px;
+        }
+        .modal-card {
+            background: #ffffff; border-radius: var(--radius-md); width: 100%; max-width: 400px;
+            padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        .modal-title { font-size: 17px; font-weight: 700; color: var(--c-primary); text-align: center; font-family: 'Prompt', sans-serif; }
+        .modal-sub { font-size: 13px; color: var(--c-sub); text-align: center; margin: 4px 0 10px; }
+        .btn-confirm-order:disabled { opacity: 0.6; cursor: not-allowed; }
+        .sauce-btn {
+            width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 6px;
+            border-radius: var(--radius-sm); border: 1px solid var(--c-border);
+            background: #fffdf7; font-size: 14px; cursor: pointer; display: flex; justify-content: space-between;
+        }
+        .sauce-btn:hover { background: var(--c-butter); border-color: var(--c-peach); }
+        .btn-modal-close {
+            width: 100%; border: none; background: #f0ebe1; padding: 9px;
+            border-radius: var(--radius-sm); margin-top: 8px; font-size: 14px; cursor: pointer;
+        }
+
+        .duo-fruit-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 12px; border-bottom: 1px solid var(--c-border); cursor: pointer;
+        }
+        .duo-fruit-row:last-child { border-bottom: none; }
+        .duo-fruit-row input { width: 18px; height: 18px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="brand-header">
+            <img src="logo.png" alt="โลโก้ ปอกใส่ปาก" class="brand-logo">
+            <h1>ปอกใส่ปาก</h1>
+            <div class="slogan">ปอกใหม่ทุกกล่อง สดชื่นทุกคำ คัดสรรคุณภาพเพื่อคุณ</div>
+        </div>
+
+        <div class="market-notice">
+            <div class="notice-line">เนื่องจากราคาผลไม้เปลี่ยนแปลงตลอด ทางร้านขออนุญาตปรับปริมาณให้เหมาะสมกับต้นทุน</div>
+            <div class="notice-line">เพื่อให้ได้ผลไม้คุณภาพดีที่สุดสำหรับคุณลูกค้าทุกท่านค่ะ</div>
+        </div>
+
+        <div class="category-filter-wrap" id="category-filter-bar">
+            <div class="filter-pill active" onclick="setCategoryFilter('all', this)">ทั้งหมด</div>
+            <div class="filter-pill" onclick="setCategoryFilter('เมนูแนะนำตามฤดูกาล', this)">เมนูแนะนำตามฤดูกาล</div>
+            <div class="filter-pill" onclick="setCategoryFilter('ผลไม้นำเข้าพรีเมี่ยม', this)">ผลไม้นำเข้าพรีเมี่ยม</div>
+            <div class="filter-pill" onclick="setCategoryFilter('เมนูผลไม้ทานเพลิน', this)">เมนูผลไม้ทานเพลิน</div>
+            <div class="filter-pill" onclick="setCategoryFilter('เมนูผลไม้สุขภาพ', this)">เมนูผลไม้สุขภาพ</div>
+            <div class="filter-pill" onclick="setCategoryFilter('เมนูแซ่บๆ', this)">เมนูแซ่บๆ</div>
+            <div class="filter-pill" onclick="setCategoryFilter('duo', this)">กล่องดูโอ้</div>
+            <div class="filter-pill" onclick="setCategoryFilter('พริกเกลือและน้ำจิ้ม', this)">พริกเกลือและน้ำจิ้ม</div>
+            <div class="filter-pill" onclick="setCategoryFilter('บริการเสริมอื่น ๆ', this)">บริการเสริมอื่น ๆ</div>
+        </div>
+
+        <div id="duo-section-wrap">
+            <div class="category-title">กล่องผลไม้ดูโอ้</div>
+            <div class="duo-banner-card">
+                <div>
+                    <div class="duo-banner-title">ผลไม้ดูโอ้ (เลือกจับคู่ได้ 2 อย่าง)</div>
+                    <div class="duo-banner-desc">สด ชื่น สะอาด คละผลไม้ 2 ชนิดในกล่องเดียว</div>
+                    <div class="duo-banner-price">เริ่มต้น 70 บาท</div>
+                </div>
+                <button class="btn-duo-open" onclick="openDuoModal()">+ เลือกจับคู่</button>
+            </div>
+            <div id="duo-cart-container"></div>
+        </div>
+
+        <div id="menu-container">
+            <div style="text-align:center; padding:40px 0; color:var(--c-sub);">กำลังโหลดรายการผลไม้สด...</div>
+        </div>
+
+        <div class="delivery-section">
+            <h3>ข้อมูลการจัดส่ง</h3>
+            <div class="form-row">
+                <label>เบอร์โทรศัพท์ติดต่อ <span style="color:var(--c-primary);">*</span></label>
+                <input type="tel" id="cust-phone" maxlength="12" placeholder="0xx-xxx-xxxx" autocomplete="tel" inputmode="tel" oninput="handlePhoneInput(this)">
+            </div>
+            <div class="form-row">
+                <label>ชื่อลูกค้า <span style="color:var(--c-primary);">*</span></label>
+                <input type="text" id="cust-name" placeholder="ระบุชื่อจริงหรือชื่อเรียก" autocomplete="name" oninput="markTyped('name', this)">
+            </div>
+            <div class="form-row">
+                <label>สถานที่จัดส่ง <span style="color:var(--c-primary);">*</span></label>
+                <textarea id="cust-address" rows="2" placeholder="บ้านเลขที่, ถนน/ซอย, จุดสังเกต หรือพิกัดจัดส่ง" autocomplete="street-address" oninput="markTyped('addr', this)"></textarea>
+            </div>
+            <div class="form-row">
+                <label>หมายเหตุเพิ่มเติม (ถ้ามี)</label>
+                <input type="text" id="cust-note" placeholder="ข้อความเพิ่มเติมถึงร้าน">
+            </div>
+        </div>
+
+        <div class="store-policy">
+            ・ร้านออกส่งทุกวันเป็นรอบๆ รบกวนสั่งล่วงหน้าเพื่อให้จัดคิวออกส่งนะคะ<br>
+            ・ขั้นต่ำออกส่ง 150฿ สั่งครบ 200฿ ส่งฟรี 7 กิโลเมตรแรกค่ะ<br>
+            ・สามารถเรียก Grab จัดส่งด่วนได้ คิดค่าส่งตามจริงในแอปค่ะ<br>
+            ... ขอบพระคุณที่อุดหนุนผลไม้ร้านปอกใส่ปากค่ะ ...
+        </div>
+    </div>
+
+    <!-- Modal แจ้งเตือนสั่งซื้อสำเร็จ -->
+    <div class="modal-overlay" id="order-success-modal">
+        <div class="modal-card" style="text-align: center;">
+            <div style="font-size: 34px; margin-bottom: 6px;">✨</div>
+            <div class="modal-title" id="order-success-title">บันทึกออเดอร์เรียบร้อยแล้วค่ะ!</div>
+            <div id="order-cloud-warning" style="display:none; background:#fff3f0; border:1px solid #e8b4ab; color:#b3422f; border-radius:6px; padding:8px 10px; margin-top:8px; font-size:13px; line-height:1.5;"></div>
+            <div style="line-height: 1.6; margin: 8px 0 14px; font-size: 13.5px;">
+                <span style="color: var(--c-primary); font-weight: 700; font-size: 14.5px;">** ยังไม่รวมค่าจัดส่ง **</span><br>
+                <b>รบกวนรอทางร้านยืนยันคำสั่งซื้อค่ะ</b><br>
+                <span style="color: var(--c-sub); font-size: 12.5px;">แตะปุ่มด้านล่างเพื่อเปิดแชท Facebook ส่งรายการให้แอดมินยืนยันยอดได้ทันทีค่ะ</span>
+            </div>
+            <div id="order-clipboard-box" style="background:#fffdf7; border:1px dashed var(--c-border); border-radius:6px; padding:10px; font-size:13px; text-align:left; max-height:150px; overflow-y:auto; margin-bottom:12px; white-space:pre-wrap;"></div>
+            <button class="btn-confirm-order" style="width:100%; margin-bottom:8px; background:#1877f2;" onclick="copyAndOpenFacebook()">📋 คัดลอก & เปิดแชท Facebook</button>
+            <button class="btn-modal-close" onclick="closeSuccessModal()">ปิดหน้าต่าง</button>
+        </div>
+    </div>
+
+    <!-- Modal ดูโอ้ -->
+    <div class="modal-overlay" id="duo-modal">
+        <div class="modal-card" style="display:flex; flex-direction:column; max-height:85vh;">
+            <div class="modal-title">เลือกผลไม้ดูโอ้ 2 อย่าง</div>
+            <div class="modal-sub">เลือกรายการที่ชอบ <span id="duo-count-label" style="font-weight:700; color:var(--c-primary);">(0/2 อย่าง)</span></div>
+            <div id="duo-fruit-list" style="overflow-y:auto; flex:1; max-height:240px; border:1px solid var(--c-border); border-radius:6px; margin-bottom:10px;"></div>
+            
+            <div id="duo-sauce-sec" style="display:none; background:#fffdf7; border:1px solid var(--c-border); border-radius:6px; padding:8px 10px; margin-bottom:8px;">
+                <label style="font-size:13px; font-weight:600; display:block; margin-bottom:4px;">เลือกน้ำจิ้มฟรี 1 อย่าง:</label>
+                <select id="duo-sauce-select" onchange="calcDuoPrice()" style="width:100%; padding:6px; border:1px solid var(--c-border); border-radius:4px;">
+                    <option value="พริกเกลือนัวร์ (ฟรี)">พริกเกลือนัวร์ (ฟรี)</option>
+                    <option value="พริกเกลือกะปิแห้ง (ฟรี)">พริกเกลือกะปิแห้ง (ฟรี)</option>
+                    <option value="พริกเกลือลาวแซ่บ (ฟรี)">พริกเกลือลาวแซ่บ (ฟรี)</option>
+                    <option value="น้ำจิ้มบ๊วยเค็ม (ฟรี)">น้ำจิ้มบ๊วยเค็ม (ฟรี)</option>
+                    <option value="กะปิปลาร้า (+20 บาท)">กะปิปลาร้า (+20 บาท)</option>
+                    <option value="กะปิหวาน (+20 บาท)">กะปิหวาน (+20 บาท)</option>
+                    <option value="ไม่รับน้ำจิ้ม">ไม่รับน้ำจิ้ม</option>
+                </select>
+            </div>
+
+            <div id="duo-addon-sec" style="display:none; background:#fffdf7; border:1px solid var(--c-border); border-radius:6px; padding:8px 10px; margin-bottom:10px;">
+                <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px;">
+                    <input type="checkbox" id="duo-addon-check" onchange="calcDuoPrice()">
+                    <span>เพิ่มน้ำผึ้งและมูสลี่ (สำหรับอะโวคาโด้) <b>+15 บาท</b></span>
+                </label>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-top:1px solid var(--c-border);">
+                <span style="color:var(--c-sub);">ราคากล่องดูโอ้:</span>
+                <span id="duo-price-preview" style="font-size:18px; font-weight:700; color:var(--c-primary);">- บาท</span>
+            </div>
+            <div style="display:flex; gap:8px; margin-top:8px;">
+                <button class="btn-modal-close" style="flex:1; margin:0;" onclick="closeDuoModal()">ยกเลิก</button>
+                <button class="btn-confirm-order" id="btn-confirm-duo" style="flex:2;" onclick="addDuoToCart()" disabled>เพิ่มลงตะกร้า</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal น้ำจิ้ม -->
+    <div class="modal-overlay" id="sauce-modal">
+        <div class="modal-card">
+            <div class="modal-title" id="sauce-prod-title">เลือกน้ำจิ้ม</div>
+            <div class="modal-sub">สำหรับ <span id="sauce-box-label" style="font-weight:600; color:var(--c-text);">กล่องที่ 1</span></div>
+            <button class="sauce-btn" onclick="selectSauce('ไม่รับน้ำจิ้ม')">ไม่รับน้ำจิ้ม</button>
+            <button class="sauce-btn" onclick="selectSauce('พริกเกลือนัวร์ (ฟรี)')">พริกเกลือนัวร์ <span style="color:#2e7d32;">ฟรี</span></button>
+            <button class="sauce-btn" onclick="selectSauce('พริกเกลือกะปิแห้ง (ฟรี)')">พริกเกลือกะปิแห้ง <span style="color:#2e7d32;">ฟรี</span></button>
+            <button class="sauce-btn" onclick="selectSauce('พริกเกลือลาวแซ่บ (ฟรี)')">พริกเกลือลาวแซ่บ <span style="color:#2e7d32;">ฟรี</span></button>
+            <button class="sauce-btn" onclick="selectSauce('น้ำจิ้มบ๊วยเค็ม (ฟรี)')">น้ำจิ้มบ๊วยเค็ม <span style="color:#2e7d32;">ฟรี</span></button>
+            <button class="sauce-btn" onclick="selectSauce('กะปิปลาร้า (+20 บาท)')">กะปิปลาร้า <span style="color:var(--c-primary);">+20 บาท</span></button>
+            <button class="sauce-btn" onclick="selectSauce('กะปิหวาน (+20 บาท)')">กะปิหวาน <span style="color:var(--c-primary);">+20 บาท</span></button>
+            <button class="btn-modal-close" onclick="closeSauceModal()">ปิด</button>
+        </div>
+    </div>
+
+    <div class="floating-cart-bar">
+        <div class="cart-inner">
+            <div>
+                <div style="font-size:13px; color:var(--c-sub);">รวม <b id="total-qty" style="color:var(--c-text);">0</b> รายการ</div>
+                <div class="cart-price-sum" id="total-price">0 บาท</div>
+            </div>
+            <button class="btn-confirm-order" id="btn-submit-order" onclick="submitOrder()">ยืนยันการสั่งซื้อ</button>
+        </div>
+    </div>
+
+    <script>
+        const MENU_API_URL = 'https://script.google.com/macros/s/AKfycbyQYkZ_hTjm6OWusr74xDWF3IOuH4LBxSS2bTDyWfOMpslYC1Rcd0UHYDvCQBoS0RTj/exec';
+        const ORDER_API_URL = 'https://script.google.com/macros/s/AKfycbyQYkZ_hTjm6OWusr74xDWF3IOuH4LBxSS2bTDyWfOMpslYC1Rcd0UHYDvCQBoS0RTj/exec';
+        const MY_LIFF_ID = '2011847809-BCDUYMKz';
+        const FB_PAGE_URL = 'https://m.me/poksai.pak';
+
+        const CATEGORIES = [
+            'เมนูแนะนำตามฤดูกาล',
+            'ผลไม้นำเข้าพรีเมี่ยม',
+            'เมนูผลไม้ทานเพลิน',
+            'เมนูผลไม้สุขภาพ',
+            'เมนูแซ่บๆ',
+            'พริกเกลือและน้ำจิ้ม',
+            'บริการเสริมอื่น ๆ'
+        ];
+
+        let menuData = [], itemDict = {}, cart = {}, cartSauces = {};
+        let activeItemId = '', activeIndex = 0;
+        let selectedDuo = [], duoCounter = 0;
+        let customerDB = {}, currentFilter = 'all';
+        let clipboardText = '';
+        let isSubmitting = false, lookupTimer = null, lookupSeq = 0;
+        const DEFAULT_SAUCE = 'พริกเกลือนัวร์ (ฟรี)';
+        const PREMIUM_CATEGORY = 'ผลไม้นำเข้าพรีเมี่ยม';
+
+        function esc(v) {
+            return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+        // id ที่จะใส่ใน onclick="..." ต้องปลอดภัยทั้ง HTML และ JS string
+        function enc(v) {
+            return encodeURIComponent(String(v == null ? '' : v)).replace(/'/g, '%27');
+        }
+        function toBool(v) {
+            if (v === true || v === 1) return true;
+            const t = String(v == null ? '' : v).trim().toLowerCase();
+            return t === 'true' || t === '1' || t === 'yes' || t === 'in stock' || t === 'instock';
+        }
+        // รองรับทั้งรูปแบบดิบจากชีท ("in stock"/"TRUE") และรูปแบบที่ backend แปลงแล้ว (true/false)
+        function normalizeMenuItem(i) {
+            return Object.assign({}, i, {
+                id: String(i.id == null ? '' : i.id).trim(),
+                name: String(i.name == null ? '' : i.name).trim(),
+                price: Number(i.price) || 0,
+                category: String(i.category == null ? '' : i.category).trim(),
+                available: toBool(i.available),
+                hasSauce: toBool(i.hasSauce)
+            });
+        }
+        function sauceExtra(sauce) {
+            return String(sauce || '').includes('+20') ? 20 : 0;
+        }
+        function getSauces(id, q) {
+            const out = [];
+            for (let i = 0; i < q; i++) out.push((cartSauces[id] && cartSauces[id][i]) || DEFAULT_SAUCE);
+            return out;
+        }
+        // แปลงตะกร้าเป็นบรรทัดสั่งซื้อเหมือนที่ POS ทำ: น้ำจิ้มเสียเงินบวกเข้าราคาบรรทัด และแยกบรรทัดตามน้ำจิ้ม
+        function buildCartLines() {
+            const lines = [];
+            for (const [id, q] of Object.entries(cart)) {
+                const it = itemDict[id];
+                if (!it || !(q > 0)) continue;
+                if (it.isDuo) {
+                    lines.push({ id: it.id, name: it.name, price: it.price, qty: q, sauces: (cartSauces[id] || []).slice(0, 1) });
+                } else if (it.hasSauce) {
+                    const groups = new Map();
+                    getSauces(id, q).forEach(sv => groups.set(sv, (groups.get(sv) || 0) + 1));
+                    groups.forEach((n, sv) => {
+                        lines.push({ id: it.id, name: it.name, price: it.price + sauceExtra(sv), qty: n, sauces: sv.includes('ไม่รับ') ? [] : [sv] });
+                    });
+                } else {
+                    lines.push({ id: it.id, name: it.name, price: it.price, qty: q, sauces: [] });
+                }
+            }
+            return lines;
+        }
+
+        function formatPhone(v) {
+            const d = String(v).replace(/\D/g, '').slice(0, 10);
+            if (d.length > 6) return `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}`;
+            if (d.length > 3) return `${d.slice(0, 3)}-${d.slice(3)}`;
+            return d;
+        }
+
+        // ช่องที่ลูกค้าพิมพ์เองในหน้านี้ (ไม่นับค่าที่ระบบเติมให้) ข้อมูลจากเบอร์จะไม่ทับช่องเหล่านี้
+        const typedByUser = { name: false, addr: false };
+        function markTyped(which, el) { typedByUser[which] = String(el.value || '').trim() !== ''; }
+
+        // เบอร์ตรงกับลูกค้าเดิม: เติมชื่อและที่อยู่ให้เลย (ทับค่าที่จำไว้ในเครื่อง/ชื่อโปรไฟล์ LINE) แบบเงียบ ๆ ไม่แสดงข้อความ
+        function applyCustomer(c, digits) {
+            if (!c) return;
+            const nameEl = document.getElementById('cust-name');
+            const addrEl = document.getElementById('cust-address');
+            if (c.name && !typedByUser.name) nameEl.value = c.name;
+            if (c.address && !typedByUser.addr) addrEl.value = c.address;
+        }
+
+        // ค้นหาลูกค้าทีละเบอร์ (ไม่โหลดรายชื่อลูกค้าทั้งหมดลงเครื่องผู้ใช้)
+        async function lookupCustomerByPhone(digits) {
+            const seq = ++lookupSeq;
+            try {
+                const res = await fetch(`${ORDER_API_URL}?action=lookupCustomer&phone=${encodeURIComponent(digits)}&t=${Date.now()}`);
+                const r = await res.json();
+                const found = r && r.found ? { name: r.name || '', address: r.address || '' } : null;
+                customerDB[digits] = found;
+                if (seq !== lookupSeq) return;
+                if (document.getElementById('cust-phone').value.replace(/\D/g, '') !== digits) return;
+                applyCustomer(found, digits);
+            } catch (e) {}
+        }
+
+        function handlePhoneInput(el) {
+            el.value = formatPhone(el.value);
+            const digits = el.value.replace(/\D/g, '');
+            clearTimeout(lookupTimer);
+
+            if (digits.length < 9) return;
+            if (Object.prototype.hasOwnProperty.call(customerDB, digits)) { applyCustomer(customerDB[digits], digits); return; }
+            lookupTimer = setTimeout(() => lookupCustomerByPhone(digits), 450);
+        }
+
+        async function initApp() {
+            try {
+                const n = localStorage.getItem('poksai_name');
+                const p = localStorage.getItem('poksai_phone');
+                const a = localStorage.getItem('poksai_addr');
+                if (n) document.getElementById('cust-name').value = n;
+                if (a) document.getElementById('cust-address').value = a;
+                if (p) { document.getElementById('cust-phone').value = formatPhone(p); handlePhoneInput(document.getElementById('cust-phone')); }
+            } catch(e) {}
+
+            loadMenu();
+
+            try {
+                await liff.init({ liffId: MY_LIFF_ID });
+                if (liff.isLoggedIn() && !document.getElementById('cust-name').value) {
+                    const prof = await liff.getProfile();
+                    if (prof?.displayName && !document.getElementById('cust-name').value) document.getElementById('cust-name').value = prof.displayName;
+                }
+            } catch(e) {}
+        }
+
+        async function loadMenu() {
+            try {
+                const res = await fetch(`${MENU_API_URL}?action=getData&t=${Date.now()}`);
+                const data = await res.json();
+                if (!Array.isArray(data) || data.length === 0) throw new Error('Data empty');
+
+                menuData = data.map(normalizeMenuItem).filter(i => i.id && i.name && i.category !== 'งดจำหน่าย');
+                menuData.forEach(i => { itemDict[i.id] = i; });
+
+                buildExtraPills();
+                renderMenu();
+                setupDuoList();
+            } catch(e) {
+                document.getElementById('menu-container').innerHTML = '<div style="text-align:center; padding:30px; color:#c45858;">ไม่สามารถโหลดรายการสินค้าได้ กรุณารีเฟรชใหม่อีกครั้งค่ะ</div>';
+            }
+        }
+
+        // หมวดที่เพิ่มใหม่ในชีทแต่ยังไม่อยู่ใน CATEGORIES จะต้องไม่หายไปจากหน้าเมนู
+        function getExtraCategories() {
+            const extra = [];
+            menuData.forEach(i => {
+                if (!i.category) return;
+                if (CATEGORIES.some(c => isCategoryMatch(i.category, c))) return;
+                if (!extra.includes(i.category)) extra.push(i.category);
+            });
+            return extra;
+        }
+
+        function buildExtraPills() {
+            const bar = document.getElementById('category-filter-bar');
+            bar.querySelectorAll('[data-extra="1"]').forEach(n => n.remove());
+            getExtraCategories().forEach(cat => {
+                const pill = document.createElement('div');
+                pill.className = 'filter-pill';
+                pill.dataset.extra = '1';
+                pill.dataset.cat = cat;
+                pill.innerText = cat;
+                pill.onclick = () => setCategoryFilter(cat, pill);
+                bar.appendChild(pill);
+            });
+        }
+
+        function isCategoryMatch(itemCat, targetCat) {
+            const a = String(itemCat || '').trim();
+            const b = String(targetCat || '').trim();
+            if (a === b) return true;
+            if (b === 'บริการเสริมอื่น ๆ' && (a === 'บริการเสริมอื่นๆ' || a.includes('บริการเสริม'))) return true;
+            return false;
+        }
+
+        function setCategoryFilter(cat, btn) {
+            currentFilter = cat;
+            document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+
+            const duoSec = document.getElementById('duo-section-wrap');
+            duoSec.style.display = (cat === 'all' || cat === 'duo') ? 'block' : 'none';
+            renderMenu();
+        }
+
+        function renderMenu() {
+            const container = document.getElementById('menu-container');
+            container.innerHTML = '';
+            if (currentFilter === 'duo') { renderDuoCart(); updateCartBar(); return; }
+
+            let renderedCount = 0;
+            CATEGORIES.concat(getExtraCategories()).forEach(cat => {
+                if (currentFilter !== 'all' && currentFilter !== cat) return;
+
+                const items = menuData.filter(i => isCategoryMatch(i.category, cat));
+                if (items.length > 0) {
+                    renderedCount++;
+                    buildCategorySection(cat, items);
+                }
+            });
+
+            if (renderedCount === 0) {
+                container.innerHTML = '<div style="text-align:center; padding:35px 0; color:var(--c-sub);">ไม่มีรายการสินค้าในหมวดหมู่นี้ในขณะนี้ค่ะ</div>';
+            }
+
+            renderDuoCart();
+            updateCartBar();
+        }
+
+        function buildCategorySection(title, items) {
+            const container = document.getElementById('menu-container');
+            const h = document.createElement('div');
+            h.className = 'category-title';
+            h.innerText = title;
+            container.appendChild(h);
+
+            const grid = document.createElement('div');
+            grid.className = 'product-grid';
+
+            items.forEach(item => {
+                const qty = cart[item.id] || 0;
+                const isAvail = item.available === true;
+                const card = document.createElement('div');
+                card.className = `product-card ${!isAvail ? 'disabled' : ''}`;
+                const idArg = `decodeURIComponent('${enc(item.id)}')`;
+
+                let sauceBox = '';
+                if (item.hasSauce && qty > 0) {
+                    sauceBox = `<div class="sauce-summary-box"><div style="font-weight:600; margin-bottom:2px;">น้ำจิ้ม:</div>`;
+                    for (let i = 0; i < qty; i++) {
+                        if (!cartSauces[item.id]) cartSauces[item.id] = [];
+                        if (!cartSauces[item.id][i]) cartSauces[item.id][i] = DEFAULT_SAUCE;
+                        const sv = cartSauces[item.id][i];
+                        const sName = sv.replace(' (ฟรี)', '');
+                        sauceBox += `
+                            <div class="sauce-item-row">
+                                <span>กล่อง ${i+1}: <b>${esc(sName)}</b></span>
+                                <button class="sauce-change-btn" onclick="openSauceModal(${idArg}, ${i})">เปลี่ยน</button>
+                            </div>`;
+                    }
+                    sauceBox += `</div>`;
+                }
+
+                card.innerHTML = `
+                    <div>
+                        <div class="product-title">${esc(item.name)}</div>
+                        <div class="product-price">${item.price > 0 ? esc(item.price) + ' บาท' : 'ฟรี'}</div>
+                        ${item.detail ? `<div class="product-desc">${esc(item.detail)}</div>` : ''}
+                        <div class="stock-tag ${isAvail ? 'in' : 'out'}">${isAvail ? 'พร้อมจำหน่าย' : 'สินค้าหมด'}</div>
+                    </div>
+                    <div>
+                        <div class="qty-controls">
+                            ${qty > 0 ? `
+                                <button class="qty-btn" onclick="minusItem(${idArg})">-</button>
+                                <span class="qty-number">${qty}</span>
+                            ` : ''}
+                            <button class="btn-select-init" onclick="addItem(${idArg})" ${!isAvail ? 'disabled' : ''}>
+                                ${qty > 0 ? '+ เพิ่ม' : 'เลือก'}
+                            </button>
+                        </div>
+                        ${sauceBox}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            container.appendChild(grid);
+        }
+
+        function addItem(id) {
+            const it = itemDict[id];
+            if (!it || !it.available) return;
+            if (it.hasSauce) {
+                openSauceModal(id, cart[id] || 0);
+            } else {
+                cart[id] = (cart[id] || 0) + 1;
+                renderMenu();
+            }
+        }
+
+        function minusItem(id) {
+            if (!cart[id]) return;
+            cart[id]--;
+            if (cartSauces[id]) cartSauces[id].pop();
+            if (cart[id] <= 0) { delete cart[id]; delete cartSauces[id]; }
+            renderMenu();
+        }
+
+        function openSauceModal(id, idx) {
+            activeItemId = id; activeIndex = idx;
+            document.getElementById('sauce-prod-title').innerText = itemDict[id].name;
+            document.getElementById('sauce-box-label').innerText = `กล่องที่ ${idx + 1}`;
+            document.getElementById('sauce-modal').style.display = 'flex';
+        }
+        function closeSauceModal() { document.getElementById('sauce-modal').style.display = 'none'; }
+        function selectSauce(s) {
+            const id = activeItemId, idx = activeIndex;
+            if (!cart[id] || idx >= cart[id]) cart[id] = (cart[id] || 0) + 1;
+            if (!cartSauces[id]) cartSauces[id] = [];
+            cartSauces[id][idx] = s;
+            closeSauceModal();
+            renderMenu();
+        }
+
+        function setupDuoList() {
+            const box = document.getElementById('duo-fruit-list');
+            box.innerHTML = '';
+            // กติกาเดียวกับ POS: ไม่รวมน้ำจิ้ม บริการเสริม และเมนูยำ
+            const eligible = menuData.filter(i =>
+                i.available &&
+                i.category !== 'พริกเกลือและน้ำจิ้ม' &&
+                !String(i.category || '').includes('บริการเสริม') &&
+                !String(i.name || '').includes('ยำ')
+            );
+            eligible.forEach(it => {
+                const row = document.createElement('div');
+                row.className = 'duo-fruit-row';
+                row.innerHTML = `<span>${esc(it.name)}</span><input type="checkbox" id="duo-cb-${esc(it.id)}">`;
+                const cb = row.querySelector('input');
+                cb.onchange = () => checkDuo(it.id, cb);
+                row.onclick = (e) => {
+                    if (e.target.tagName !== 'INPUT') {
+                        cb.checked = !cb.checked;
+                        checkDuo(it.id, cb);
+                    }
+                };
+                box.appendChild(row);
+            });
+        }
+
+        function openDuoModal() {
+            selectedDuo = [];
+            document.querySelectorAll('#duo-fruit-list input').forEach(c => c.checked = false);
+            document.getElementById('duo-addon-check').checked = false;
+            document.getElementById('duo-sauce-select').selectedIndex = 0;
+            document.getElementById('duo-sauce-sec').style.display = 'none';
+            document.getElementById('duo-addon-sec').style.display = 'none';
+            calcDuoPrice();
+            document.getElementById('duo-modal').style.display = 'flex';
+        }
+        function closeDuoModal() { document.getElementById('duo-modal').style.display = 'none'; }
+
+        function checkDuo(id, cb) {
+            const it = itemDict[id];
+            if (cb.checked) {
+                if (selectedDuo.length >= 2) { cb.checked = false; alert('เลือกได้สูงสุด 2 อย่างต่อกล่องค่ะ'); return; }
+                selectedDuo.push(it);
+            } else {
+                selectedDuo = selectedDuo.filter(i => i.id !== id);
+            }
+
+            const hasAvo = selectedDuo.some(i => i.name.includes('อะโวคาโด้') || i.name.includes('อะโวคาโด'));
+            document.getElementById('duo-addon-sec').style.display = hasAvo ? 'block' : 'none';
+            if (!hasAvo) document.getElementById('duo-addon-check').checked = false;
+
+            const hasSauce = selectedDuo.some(i => i.hasSauce);
+            document.getElementById('duo-sauce-sec').style.display = hasSauce ? 'block' : 'none';
+            if (!hasSauce) document.getElementById('duo-sauce-select').selectedIndex = 0;
+
+            calcDuoPrice();
+        }
+
+        // ราคากล่องดูโอ้ (ใช้ร่วมกันทั้งตอนแสดงตัวอย่างและตอนใส่ตะกร้า)
+        function duoPrice() {
+            let p = 70;
+            const premCount = selectedDuo.filter(i => i.category === PREMIUM_CATEGORY).length;
+            if (premCount === 2) p = 120;
+            else if (premCount === 1) p = 95;
+            else if (selectedDuo[0].price > 60 || selectedDuo[1].price > 60) p = 85;
+
+            if (document.getElementById('duo-addon-check').checked) p += 15;
+            if (selectedDuo.some(i => i.hasSauce)) p += sauceExtra(document.getElementById('duo-sauce-select').value);
+            return p;
+        }
+
+        function calcDuoPrice() {
+            document.getElementById('duo-count-label').innerText = `(${selectedDuo.length}/2 อย่าง)`;
+            const btn = document.getElementById('btn-confirm-duo');
+            const preview = document.getElementById('duo-price-preview');
+
+            if (selectedDuo.length === 2) {
+                preview.innerText = `${duoPrice()} บาท`;
+                btn.disabled = false;
+            } else {
+                preview.innerText = `เลือกอีก ${2 - selectedDuo.length} อย่าง`;
+                btn.disabled = true;
+            }
+        }
+
+        function addDuoToCart() {
+            if (selectedDuo.length !== 2) return;
+            const p = duoPrice();
+            const withAddon = document.getElementById('duo-addon-check').checked;
+            const hasSauce = selectedDuo.some(i => i.hasSauce);
+            const sauceVal = hasSauce ? document.getElementById('duo-sauce-select').value : '';
+
+            const duoId = 'DUO_' + (++duoCounter);
+            const title = `ผลไม้ดูโอ้ (${selectedDuo[0].name} + ${selectedDuo[1].name}${withAddon ? ' +น้ำผึ้งมูสลี่' : ''})`;
+
+            itemDict[duoId] = { id: duoId, name: title, price: p, available: true, isDuo: true };
+            cart[duoId] = 1;
+            if (sauceVal && !sauceVal.includes('ไม่รับ')) cartSauces[duoId] = [sauceVal];
+
+            closeDuoModal();
+            renderDuoCart();
+            updateCartBar();
+        }
+
+        function renderDuoCart() {
+            const container = document.getElementById('duo-cart-container');
+            const keys = Object.keys(cart).filter(k => k.startsWith('DUO_'));
+            if (!keys.length) { container.innerHTML = ''; return; }
+
+            let html = '';
+            keys.forEach(k => {
+                const it = itemDict[k];
+                if (!it) return;
+                const s = cartSauces[k] ? cartSauces[k][0] : '';
+                html += `
+                    <div class="duo-cart-item">
+                        <div>
+                            <div class="duo-cart-title">${esc(it.name)}</div>
+                            <div class="duo-cart-sub">${esc(it.price)} บาท</div>
+                            ${s ? `<div style="font-size:12px; color:var(--c-sub);">น้ำจิ้ม: <b>${esc(s)}</b></div>` : ''}
+                        </div>
+                        <button class="btn-duo-delete" onclick="deleteDuo('${k}')">ลบ</button>
+                    </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function deleteDuo(id) {
+            delete cart[id]; delete itemDict[id]; delete cartSauces[id];
+            renderDuoCart(); updateCartBar();
+        }
+
+        function updateCartBar() {
+            let qty = 0, sum = 0;
+            for (const q of Object.values(cart)) qty += q;
+            buildCartLines().forEach(l => { sum += l.price * l.qty; });
+            document.getElementById('total-qty').innerText = qty;
+            document.getElementById('total-price').innerText = sum + ' บาท';
+        }
+
+        function copyAndOpenFacebook() {
+            if (navigator.clipboard && clipboardText) {
+                navigator.clipboard.writeText(clipboardText).then(() => {
+                    alert('คัดลอกรายการสั่งซื้อแล้ว กำลังเปิดห้องแชท Facebook ให้แตะ "วาง (Paste)" ส่งให้แอดมินนะคะ');
+                    window.open(FB_PAGE_URL, '_blank');
+                }).catch(() => window.open(FB_PAGE_URL, '_blank'));
+            } else {
+                window.open(FB_PAGE_URL, '_blank');
+            }
+        }
+        function closeSuccessModal() {
+            document.getElementById('order-success-modal').style.display = 'none';
+            cart = {}; cartSauces = {}; renderMenu();
+        }
+
+        // ส่งเข้าชีทแบบ POST (text/plain ไม่มี preflight) แล้วอ่านผลจริง
+        // ไม่ส่งซ้ำด้วยวิธีอื่น เพราะฝั่งเซิร์ฟเวอร์ออกเลขออเดอร์ใหม่ทุกครั้ง จะเกิดออเดอร์ซ้ำ
+        async function sendOrderToCloud(order) {
+            try {
+                const res = await fetch(ORDER_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'createOrder', order: order })
+                });
+                const r = await res.json();
+                if (r && r.ok === true && r.orderId) return { ok: true, orderId: r.orderId, total: r.total };
+                return { ok: false, error: (r && r.error) || 'unknown' };
+            } catch (e) {
+                return { ok: false, error: String(e && e.message || e) };
+            }
+        }
+
+        function setSubmitBusy(busy) {
+            const btn = document.getElementById('btn-submit-order');
+            if (!btn) return;
+            btn.disabled = busy;
+            btn.innerText = busy ? 'กำลังส่ง...' : 'ยืนยันการสั่งซื้อ';
+        }
+
+        async function submitOrder() {
+            if (isSubmitting) return;
+            isSubmitting = true;
+            setSubmitBusy(true);
+            try {
+                await doSubmitOrder();
+            } finally {
+                isSubmitting = false;
+                setSubmitBusy(false);
+            }
+        }
+
+        // การ์ดใบสั่งซื้อสำหรับส่งเข้าแชท LINE (Flex Message) ต้องมี altText สำหรับแจ้งเตือน/พรีวิวแชท
+        function buildFlexOrder(o) {
+            const txt = (t, extra) => Object.assign({ type: 'text', text: String(t), wrap: true }, extra || {});
+            const itemRows = [];
+            o.lines.forEach(l => {
+                const rowContents = [{
+                    type: 'box', layout: 'horizontal', spacing: 'sm',
+                    contents: [
+                        txt(`${l.name} x${l.qty}`, { size: 'sm', weight: 'bold', flex: 5 }),
+                        txt(`${l.price * l.qty} บาท`, { size: 'sm', weight: 'bold', align: 'end', flex: 2, wrap: false })
+                    ]
+                }];
+                if (l.sauces && l.sauces.length) rowContents.push(txt('น้ำจิ้ม: ' + l.sauces.join(', '), { size: 'xs', color: '#8a8f98' }));
+                itemRows.push({ type: 'box', layout: 'vertical', spacing: 'xs', margin: 'md', contents: rowContents });
+            });
+
+            const info = [
+                txt(`ลูกค้า: คุณ ${o.name}`, { size: 'sm', weight: 'bold' }),
+                txt(`เบอร์โทรศัพท์: ${o.phone}`, { size: 'xs', color: '#555555', margin: 'xs' }),
+                txt(`สถานที่จัดส่ง: ${o.address}`, { size: 'xs', color: '#555555', margin: 'xs' })
+            ];
+            if (o.note) info.push(txt(`หมายเหตุ: ${o.note}`, { size: 'xs', color: '#555555', margin: 'xs' }));
+
+            const footer = [txt('** ยังไม่รวมค่าจัดส่ง **', { size: 'xs', color: '#8a8f98', align: 'center' })];
+            if (o.orderId) footer.push(txt(`รหัสออเดอร์: ${o.orderId}`, { size: 'xs', color: '#8a8f98', align: 'center', margin: 'xs' }));
+            footer.push(txt('รบกวนรอทางร้านยืนยันคำสั่งซื้อค่ะ', { size: 'xs', color: '#8a8f98', align: 'center', margin: 'xs' }));
+
+            return {
+                type: 'flex',
+                altText: `🍉 ใบสั่งซื้อร้าน ปอกใส่ปาก ยอดรวม ${o.total} บาท`,
+                contents: {
+                    type: 'bubble', size: 'mega',
+                    header: {
+                        type: 'box', layout: 'vertical', backgroundColor: '#DE7272', paddingAll: '16px',
+                        contents: [
+                            txt('ปอกใส่ปาก', { color: '#ffffff', weight: 'bold', size: 'xl', align: 'center' }),
+                            txt('รายการสั่งซื้อสินค้าออนไลน์', { color: '#FFF1F1', size: 'xs', align: 'center', margin: 'xs' })
+                        ]
+                    },
+                    body: {
+                        type: 'box', layout: 'vertical', paddingAll: '16px',
+                        contents: [].concat(info, [{ type: 'separator', margin: 'lg' }], itemRows, [
+                            { type: 'separator', margin: 'lg' },
+                            {
+                                type: 'box', layout: 'horizontal', margin: 'lg',
+                                contents: [
+                                    txt('รวมค่าสินค้า', { weight: 'bold', size: 'md', flex: 3, gravity: 'center' }),
+                                    txt(`${o.total} บาท`, { weight: 'bold', size: 'xl', color: '#C94F4F', align: 'end', flex: 4, wrap: false })
+                                ]
+                            }
+                        ])
+                    },
+                    footer: { type: 'box', layout: 'vertical', paddingAll: '12px', contents: footer }
+                }
+            };
+        }
+
+        async function doSubmitOrder() {
+            if (!Object.keys(cart).length) { alert('กรุณาเลือกสินค้าอย่างน้อย 1 รายการค่ะ'); return; }
+
+            const phone = document.getElementById('cust-phone').value.trim();
+            const name = document.getElementById('cust-name').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            const note = document.getElementById('cust-note').value.trim();
+
+            if (!phone || phone.replace(/\D/g, '').length < 9) { alert('กรุณากรอกเบอร์โทรศัพท์ให้ถูกต้อง'); document.getElementById('cust-phone').focus(); return; }
+            if (!name) { alert('กรุณากรอกชื่อลูกค้า'); document.getElementById('cust-name').focus(); return; }
+            if (!address) { alert('กรุณากรอกสถานที่จัดส่ง'); document.getElementById('cust-address').focus(); return; }
+
+            try {
+                localStorage.setItem('poksai_name', name);
+                localStorage.setItem('poksai_phone', phone);
+                localStorage.setItem('poksai_addr', address);
+            } catch(e) {}
+
+            const lines = buildCartLines();
+            if (!lines.length) { alert('กรุณาเลือกสินค้าอย่างน้อย 1 รายการค่ะ'); return; }
+
+            let total = 0;
+            let itemsText = '';
+            lines.forEach(l => {
+                const cost = l.price * l.qty;
+                total += cost;
+                const sDetail = l.sauces.length ? ` (${l.sauces.join(', ')})` : '';
+                itemsText += `• ${l.name} x${l.qty}${sDetail} = ${cost}฿\n`;
+            });
+
+            const isLiff = (typeof liff !== 'undefined' && liff.isInClient() && liff.isLoggedIn());
+            const channel = isLiff ? 'LINE' : 'Web / Facebook';
+
+            const cloud = await sendOrderToCloud({
+                name: name, phone: phone, address: address, note: note, channel: channel,
+                items: lines.map(l => ({ id: l.id, name: l.name, price: l.price, qty: l.qty, sauces: l.sauces }))
+            });
+            if (cloud.ok && Number(cloud.total) !== total) {
+                console.warn('ยอดจากเซิร์ฟเวอร์ไม่ตรงกับหน้าเว็บ', cloud.total, total);
+            }
+
+            const refLine = cloud.ok ? `รหัสออเดอร์: ${cloud.orderId}\n` : '';
+            const msgBody = `ลูกค้า: คุณ ${name}\n`
+                          + `เบอร์โทร: ${phone}\n`
+                          + `สถานที่ส่ง: ${address}\n`
+                          + (note ? `หมายเหตุ: ${note}\n` : '')
+                          + `--------------------\n`
+                          + `${itemsText}`
+                          + `--------------------\n`
+                          + `ยอดรวมค่าสินค้า: ${total} บาท\n`
+                          + `** ยังไม่รวมค่าจัดส่ง **\n`
+                          + refLine
+                          + `รบกวนรอทางร้านยืนยันคำสั่งซื้อค่ะ`;
+            const fullMsg = `🍉 ใบสั่งซื้อร้าน ปอกใส่ปาก\n` + msgBody;
+
+            if (isLiff) {
+                const flexMsg = buildFlexOrder({ name: name, phone: phone, address: address, note: note, lines: lines, total: total, orderId: cloud.ok ? cloud.orderId : '' });
+                for (const msg of [flexMsg, { type: 'text', text: fullMsg }]) {
+                    try {
+                        await liff.sendMessages([msg]);
+                        alert('ส่งรายการสั่งซื้อเรียบร้อยแล้ว');
+                        liff.closeWindow();
+                        return;
+                    } catch(e) {}
+                }
+            }
+
+            clipboardText = fullMsg;
+            document.getElementById('order-clipboard-box').innerText = clipboardText;
+
+            const warn = document.getElementById('order-cloud-warning');
+            const title = document.getElementById('order-success-title');
+            if (cloud.ok) {
+                title.innerText = 'บันทึกออเดอร์เรียบร้อยแล้วค่ะ!';
+                warn.style.display = 'none';
+            } else {
+                title.innerText = 'เตรียมรายการสั่งซื้อแล้วค่ะ';
+                warn.innerText = 'ขออภัยค่ะ ออเดอร์ยังส่งถึงร้านไม่สำเร็จ กรุณากดปุ่มด้านล่างเพื่อส่งรายการให้ร้านทางแชทแทนนะคะ';
+                warn.style.display = 'block';
+            }
+            document.getElementById('order-success-modal').style.display = 'flex';
+        }
+
+        initApp();
+    </script>
+</body>
+</html>
