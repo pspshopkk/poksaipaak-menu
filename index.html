@@ -11,15 +11,15 @@
     <script defer charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
     <style>
         :root {
-            --c-primary: #DE7272;
-            --c-peach: #FFCA88;
-            --c-butter: #FFF6A9;
-            --c-mint: #B4E4D6;
-            --c-bg: #FCFBF7;
+            --c-primary: #BD4444;
+            --c-peach: #F1DEC4;
+            --c-butter: #F1DEC4;
+            --c-mint: #F1DEC4;
+            --c-bg: #FFFFFF;
             --c-card: #FFFFFF;
-            --c-text: #2D2D2D;
-            --c-sub: #757575;
-            --c-border: #EFE8DC;
+            --c-text: #BD4444;
+            --c-sub: #BD4444;
+            --c-border: #F1DEC4;
             --radius-sm: 8px;
             --radius-md: 14px;
         }
@@ -43,7 +43,7 @@
         .brand-header .slogan { font-family: 'Prompt', sans-serif; font-size: 20px; font-weight: 500; color: var(--c-text); margin-top: 6px; }
 
         .market-notice {
-            background: #ffffff; border: 2px solid var(--c-peach); border-radius: var(--radius-md);
+            background: #FFFFFF; border: 2px solid var(--c-peach); border-radius: var(--radius-md);
             padding: 12px 16px; margin: 14px auto 20px auto; text-align: center; max-width: 780px;
             box-shadow: 0 4px 14px rgba(222, 114, 114, 0.08);
         }
@@ -61,7 +61,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            background: #ffffff;
+            background: #FFFFFF;
             border: 1.5px solid var(--c-border);
             border-radius: 20px;
             padding: 8px 16px;
@@ -75,35 +75,35 @@
         }
         .filter-pill.active {
             background: var(--c-primary);
-            color: #ffffff;
+            color: #FFFFFF;
             border-color: var(--c-primary);
             font-weight: 600;
             box-shadow: 0 3px 8px rgba(222, 114, 114, 0.25);
         }
 
         .duo-banner-card {
-            background: #ffffff; border: 2px solid var(--c-mint); border-radius: var(--radius-md);
+            background: #FFFFFF; border: 2px solid var(--c-mint); border-radius: var(--radius-md);
             padding: 16px 20px; margin-bottom: 16px; display: flex; justify-content: space-between;
             align-items: center; gap: 12px; box-shadow: 0 2px 10px rgba(180, 228, 214, 0.3);
         }
         .duo-banner-title { font-size: 17px; font-weight: 700; color: var(--c-primary); font-family: 'Prompt', sans-serif; }
         .duo-banner-desc { font-size: 13.5px; color: var(--c-sub); margin-top: 2px; }
-        .duo-banner-price { font-size: 15px; font-weight: 700; color: #b74848; margin-top: 2px; }
+        .duo-banner-price { font-size: 15px; font-weight: 700; color: #BD4444; margin-top: 2px; }
         .btn-duo-open {
-            background: var(--c-mint); color: #1a4f43; border: none; border-radius: var(--radius-sm);
+            background: var(--c-mint); color: #BD4444; border: none; border-radius: var(--radius-sm);
             padding: 10px 18px; font-size: 14.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
         }
-        .btn-duo-open:hover { background: #9edbca; }
+        .btn-duo-open:hover { background: #F1DEC4; }
 
         .duo-cart-item {
-            background: #ffffff; border: 1px solid var(--c-border); border-left: 4px solid var(--c-mint);
+            background: #FFFFFF; border: 1px solid var(--c-border); border-left: 4px solid var(--c-mint);
             border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 8px; display: flex;
             justify-content: space-between; align-items: center;
         }
         .duo-cart-title { font-size: 14.5px; font-weight: 600; color: var(--c-text); }
         .duo-cart-sub { font-size: 14px; color: var(--c-primary); font-weight: 700; }
         .btn-duo-delete {
-            background: #ffffff; border: 1px solid var(--c-border); color: #c45858;
+            background: #FFFFFF; border: 1px solid var(--c-border); color: #BD4444;
             border-radius: 4px; padding: 4px 10px; font-size: 13px; font-weight: 600; cursor: pointer;
         }
 
@@ -126,36 +126,36 @@
             min-height: 160px; transition: border-color 0.15s, box-shadow 0.15s;
         }
         .product-card:hover { border-color: var(--c-peach); box-shadow: 0 4px 12px rgba(255, 202, 136, 0.2); }
-        .product-card.disabled { opacity: 0.6; background: #fafafa; }
+        .product-card.disabled { opacity: 0.6; background: #FFFFFF; }
 
         .product-title { font-size: 15px; font-weight: 600; color: var(--c-text); line-height: 1.35; }
         .product-price { color: var(--c-primary); font-weight: 700; font-size: 15px; margin-top: 3px; }
         .product-desc { font-size: 13px; color: var(--c-sub); margin-top: 3px; line-height: 1.4; }
         
         .stock-tag { font-size: 12px; margin-top: 5px; font-weight: 600; display: inline-block; }
-        .stock-tag.in { color: #2e7d32; }
-        .stock-tag.out { color: #888888; }
+        .stock-tag.in { color: #BD4444; }
+        .stock-tag.out { color: #BD4444; }
 
         .qty-controls { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 12px; gap: 6px; }
         .qty-btn {
             width: 32px; height: 32px; border-radius: var(--radius-sm); border: 1px solid var(--c-border);
-            background: var(--c-butter); color: #5a4b10; font-weight: 700; cursor: pointer;
+            background: var(--c-butter); color: #BD4444; font-weight: 700; cursor: pointer;
             display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;
         }
         .qty-number { font-size: 15px; font-weight: 600; text-align: center; flex: 1; }
         .btn-select-init {
-            background: var(--c-primary); color: #ffffff; border: none; border-radius: var(--radius-sm);
+            background: var(--c-primary); color: #FFFFFF; border: none; border-radius: var(--radius-sm);
             padding: 8px 12px; font-size: 14px; font-weight: 600; cursor: pointer; width: 100%; text-align: center;
         }
-        .btn-select-init:disabled { background: #dcd6cc; color: #888888; cursor: not-allowed; }
+        .btn-select-init:disabled { background: #F1DEC4; color: #BD4444; cursor: not-allowed; }
 
         .sauce-summary-box {
-            background: #fffdf2; border-radius: var(--radius-sm); padding: 8px 10px;
+            background: #FFFFFF; border-radius: var(--radius-sm); padding: 8px 10px;
             margin-top: 10px; font-size: 13px; border: 1px solid var(--c-butter);
         }
         .sauce-item-row { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; }
         .sauce-change-btn {
-            background: #ffffff; border: 1px solid var(--c-border); padding: 2px 8px;
+            background: #FFFFFF; border: 1px solid var(--c-border); padding: 2px 8px;
             border-radius: 4px; font-size: 12px; color: var(--c-primary); cursor: pointer; font-weight: 600;
         }
 
@@ -168,7 +168,7 @@
         .form-row label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
         .form-row input, .form-row textarea {
             width: 100%; border: 1.5px solid var(--c-border); border-radius: var(--radius-sm);
-            padding: 10px 12px; font-size: 14.5px; background: #fff;
+            padding: 10px 12px; font-size: 14.5px; background: #FFFFFF;
         }
         .form-row input:focus, .form-row textarea:focus { outline: none; border-color: var(--c-primary); }
 
@@ -178,23 +178,23 @@
         }
 
         .floating-cart-bar {
-            position: fixed; bottom: 0; left: 0; width: 100%; background: #ffffff;
+            position: fixed; bottom: 0; left: 0; width: 100%; background: #FFFFFF;
             border-top: 1.5px solid var(--c-border); padding: 12px 18px; box-shadow: 0 -4px 15px rgba(0,0,0,0.06); z-index: 99;
         }
         .cart-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
         .cart-price-sum { font-size: 20px; font-weight: 700; color: var(--c-primary); }
         .btn-confirm-order {
-            background: var(--c-primary); color: #fff; border: none; border-radius: var(--radius-sm);
+            background: var(--c-primary); color: #FFFFFF; border: none; border-radius: var(--radius-sm);
             padding: 11px 24px; font-size: 15px; font-weight: 600; cursor: pointer;
         }
-        .btn-confirm-order:disabled { background: #dcd6cc; cursor: not-allowed; }
+        .btn-confirm-order:disabled { background: #F1DEC4; cursor: not-allowed; }
 
         .modal-overlay {
             position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none;
             justify-content: center; align-items: center; z-index: 1000; padding: 16px;
         }
         .modal-card {
-            background: #ffffff; border-radius: var(--radius-md); width: 100%; max-width: 400px;
+            background: #FFFFFF; border-radius: var(--radius-md); width: 100%; max-width: 400px;
             padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.15);
         }
         .modal-title { font-size: 17px; font-weight: 700; color: var(--c-primary); text-align: center; font-family: 'Prompt', sans-serif; }
@@ -203,11 +203,11 @@
         .sauce-btn {
             width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 6px;
             border-radius: var(--radius-sm); border: 1px solid var(--c-border);
-            background: #fffdf7; font-size: 14px; cursor: pointer; display: flex; justify-content: space-between;
+            background: #FFFFFF; font-size: 14px; cursor: pointer; display: flex; justify-content: space-between;
         }
         .sauce-btn:hover { background: var(--c-butter); border-color: var(--c-peach); }
         .btn-modal-close {
-            width: 100%; border: none; background: #f0ebe1; padding: 9px;
+            width: 100%; border: none; background: #F1DEC4; padding: 9px;
             border-radius: var(--radius-sm); margin-top: 8px; font-size: 14px; cursor: pointer;
         }
 
@@ -221,7 +221,7 @@
         .sticky-tools { position: sticky; top: 0; z-index: 50; background: var(--c-bg); padding: 8px 0; margin-bottom: 8px; }
         .search-input {
             width: 100%; max-width: 520px; display: block; margin: 0 auto 8px; padding: 10px 16px;
-            border: 1.5px solid var(--c-border); border-radius: 20px; background: #fff; font-size: 16px;
+            border: 1.5px solid var(--c-border); border-radius: 20px; background: #FFFFFF; font-size: 16px;
         }
         .search-input:focus { outline: none; border-color: var(--c-primary); }
         .sticky-tools .category-filter-wrap { margin-bottom: 0; padding-bottom: 4px; }
@@ -231,7 +231,7 @@
         }
         .btn-reorder {
             display: none; width: 100%; margin-bottom: 12px; padding: 11px; cursor: pointer; font-weight: 600;
-            background: var(--c-butter); border: 1px solid var(--c-peach); border-radius: var(--radius-sm); color: #5a4b10;
+            background: var(--c-butter); border: 1px solid var(--c-peach); border-radius: var(--radius-sm); color: #BD4444;
         }
         .form-row input, .form-row textarea { font-size: 16px; }
         .cart-inner { gap: 10px; }
@@ -244,22 +244,22 @@
         .cart-line-qty { display: flex; align-items: center; gap: 8px; }
         .toast {
             position: fixed; left: 50%; bottom: 100px; transform: translateX(-50%); z-index: 2000;
-            background: #2d2d2d; color: #fff; padding: 10px 16px; border-radius: var(--radius-sm);
+            background: #BD4444; color: #FFFFFF; padding: 10px 16px; border-radius: var(--radius-sm);
             width: max-content; max-width: calc(100% - 32px); text-align: center; opacity: 0;
             pointer-events: none; transition: opacity 0.2s;
         }
         .toast.show { opacity: 0.95; }
-        #delivery-map { height: 280px; border: 1.5px solid var(--c-border); border-radius: var(--radius-sm); background: #f0ebe1; position: relative; z-index: 0; isolation: isolate; }
-        .btn-locate { margin: 8px 0; padding: 9px 14px; border: none; border-radius: var(--radius-sm); background: var(--c-mint); color: #1a4f43; font-weight: 600; cursor: pointer; }
-        .fee-summary { background: #fffdf2; border: 1px solid var(--c-butter); border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 14px; white-space: pre-line; }
+        #delivery-map { height: 280px; border: 1.5px solid var(--c-border); border-radius: var(--radius-sm); background: #F1DEC4; position: relative; z-index: 0; isolation: isolate; }
+        .btn-locate { margin: 8px 0; padding: 9px 14px; border: none; border-radius: var(--radius-sm); background: var(--c-mint); color: #BD4444; font-weight: 600; cursor: pointer; }
+        .fee-summary { background: #FFFFFF; border: 1px solid var(--c-butter); border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 14px; white-space: pre-line; }
         .fee-table { width: 100%; border-collapse: collapse; }
         .fee-table th, .fee-table td { padding: 6px 4px; border-bottom: 1px solid var(--c-border); }
-        .form-row input:read-only, .form-row textarea:read-only { background: #f4f1ea; color: var(--c-sub); }
+        .form-row input:read-only, .form-row textarea:read-only { background: #F1DEC4; color: var(--c-sub); }
         @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
         /* ===== ธีมโมเดิร์น (v8) ===== */
         :root {
-            --c-primary: #D9605F; --c-bg: #FAF8F5; --c-text: #24211F; --c-sub: #7A736D; --c-border: #EEE9E3;
+            --c-primary: #BD4444; --c-bg: #F1DEC4; --c-text: #BD4444; --c-sub: #BD4444; --c-border: #F1DEC4;
             --radius-sm: 12px; --radius-md: 18px;
             --shadow: 0 1px 2px rgba(60,40,30,0.04), 0 4px 16px rgba(60,40,30,0.06);
         }
@@ -270,7 +270,7 @@
         .brand-logo { width: 160px; height: 160px; margin-bottom: -6px; }
         .brand-header h1 { font-size: 30px; }
         .brand-header .slogan { font-size: 13.5px; font-weight: 400; color: var(--c-sub); margin-top: 0; }
-        .market-notice { border: none; background: #FFF4E6; box-shadow: none; padding: 9px 14px; margin: 8px auto 12px; }
+        .market-notice { border: none; background: #F1DEC4; box-shadow: none; padding: 9px 14px; margin: 8px auto 12px; }
         .notice-line { display: inline; font-size: 12.5px; }
 
         .filter-pill { border: none; box-shadow: var(--shadow); padding: 7px 14px; font-size: 13.5px; }
@@ -278,11 +278,11 @@
         .sticky-tools { background: rgba(250,248,245,0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
         .search-input { border: none; box-shadow: var(--shadow); }
         .search-input:focus { box-shadow: 0 0 0 2px var(--c-primary); }
-        .btn-reorder { border: none; background: #FFF1C9; }
+        .btn-reorder { border: none; background: #F1DEC4; }
 
         .category-title { font-size: 16px; color: var(--c-text); margin: 18px 0 10px; }
         .category-title::after { display: none; }
-        .duo-banner-card { border: none; background: linear-gradient(135deg, #E6F6F1, #FFF8E8); box-shadow: none; padding: 14px 16px; }
+        .duo-banner-card { border: none; background: linear-gradient(135deg, #F1DEC4, #F1DEC4); box-shadow: none; padding: 14px 16px; }
 
         .product-grid { gap: 10px; }
         .product-card { border: none; box-shadow: var(--shadow); padding: 12px; min-height: 0; }
@@ -290,16 +290,16 @@
         .product-title { font-size: 14.5px; }
         .product-desc { font-size: 12.5px; }
         .stock-tag { font-size: 11px; padding: 1px 8px; border-radius: 10px; }
-        .stock-tag.in { background: #EAF5EC; }
-        .stock-tag.out { background: #EFEDEA; }
+        .stock-tag.in { background: #F1DEC4; }
+        .stock-tag.out { background: #F1DEC4; }
         .qty-controls { margin-top: 10px; }
-        .btn-select-init { background: #FCEDEC; color: var(--c-primary); border-radius: 20px; }
-        .btn-select-init:active { background: var(--c-primary); color: #fff; }
-        .qty-btn { border: none; border-radius: 50%; background: #F3EFEA; color: var(--c-text); }
+        .btn-select-init { background: #F1DEC4; color: var(--c-primary); border-radius: 20px; }
+        .btn-select-init:active { background: var(--c-primary); color: #FFFFFF; }
+        .qty-btn { border: none; border-radius: 50%; background: #F1DEC4; color: var(--c-text); }
 
         .delivery-section { border: none; box-shadow: var(--shadow); padding: 16px; margin-top: 22px; }
         .delivery-section h3, .modal-title { color: var(--c-text); }
-        .form-row input, .form-row textarea { border: 1px solid var(--c-border); background: #FBFAF8; }
+        .form-row input, .form-row textarea { border: 1px solid var(--c-border); background: #FFFFFF; }
         .store-policy { font-size: 12.5px; line-height: 1.7; }
 
         .floating-cart-bar {
@@ -317,8 +317,8 @@
 
         /* ===== สีประจำร้าน: แดงเข้ม ครีม ขาวครีม ชมพูแดง ===== */
         :root {
-            --c-primary: #800020; --c-peach: #D35062; --c-butter: #F3E6D5; --c-mint: #F3E6D5;
-            --c-bg: #FFF9F4; --c-card: #FFFFFF; --c-text: #3D1119; --c-sub: #85646A; --c-border: #F3E6D5;
+            --c-primary: #BD4444; --c-peach: #BD4444; --c-butter: #F1DEC4; --c-mint: #F1DEC4;
+            --c-bg: #FFFFFF; --c-card: #FFFFFF; --c-text: #BD4444; --c-sub: #BD4444; --c-border: #F1DEC4;
             --shadow: 0 1px 2px rgba(128,0,32,0.05), 0 4px 16px rgba(128,0,32,0.07);
         }
         .market-notice, .btn-reorder, .sauce-summary-box, .fee-summary, .duo-banner-card { background: var(--c-butter); border-color: var(--c-butter); color: var(--c-text); }
@@ -327,34 +327,91 @@
         .filter-pill.active { box-shadow: 0 4px 12px rgba(128,0,32,0.25); }
         .product-card:hover { box-shadow: 0 8px 22px rgba(128,0,32,0.1); }
         .product-card.disabled { background: var(--c-bg); }
-        .duo-banner-price { color: #D35062; }
-        .btn-duo-open { background: #D35062; color: #fff; border-radius: 24px; }
+        .duo-banner-price { color: #BD4444; }
+        .btn-duo-open { background: #BD4444; color: #FFFFFF; border-radius: 24px; }
         .btn-duo-open:hover { background: var(--c-primary); }
-        .btn-duo-delete, .sauce-change-btn { color: #D35062; }
+        .btn-duo-delete, .sauce-change-btn { color: #BD4444; }
         .stock-tag.in { background: var(--c-butter); color: var(--c-primary); }
         .stock-tag.out { background: var(--c-butter); color: var(--c-sub); }
         .btn-select-init { background: var(--c-butter); color: var(--c-primary); }
         .btn-select-init:active { background: var(--c-primary); }
-        .btn-select-init:disabled, .btn-confirm-order:disabled { background: #E6D6CB; color: var(--c-sub); }
+        .btn-select-init:disabled, .btn-confirm-order:disabled { background: #F1DEC4; color: var(--c-sub); }
         .qty-btn { background: var(--c-butter); color: var(--c-primary); }
         .btn-locate, .btn-modal-close { background: var(--c-butter); color: var(--c-primary); }
         .sauce-btn, .form-row input, .form-row textarea { background: var(--c-bg); color: var(--c-text); }
-        .sauce-btn span { color: #D35062 !important; }
+        .sauce-btn span { color: #BD4444 !important; }
         .form-row input:read-only, .form-row textarea:read-only { background: var(--c-butter); color: var(--c-sub); }
         #duo-sauce-sec, #duo-addon-sec, #order-clipboard-box { background: var(--c-bg) !important; }
-        #order-cloud-warning { background: var(--c-butter) !important; border-color: #D35062 !important; color: var(--c-primary) !important; }
+        #order-cloud-warning { background: var(--c-butter) !important; border-color: #BD4444 !important; color: var(--c-primary) !important; }
         #order-success-modal .btn-confirm-order { background: var(--c-primary) !important; }
         #delivery-map { background: var(--c-butter); }
         .leaflet-marker-icon { filter: hue-rotate(140deg); }
         .leaflet-container a { color: var(--c-primary); }
         .toast { background: var(--c-text); }
         .leaflet-attribution-flag { display: none !important; }
+        /* ===== 3 สี: ขาว / แดงเข้ม / ครีม ===== */
+        /* ===== โทนนุ่มตา: ชมพูกุหลาบเป็นสีหลัก แดงเข้มเหลือเฉพาะชื่อร้าน ราคา และปุ่มยืนยัน ===== */
+        :root { --c-primary: #BD4444; --c-text: #BD4444; --c-sub: #BD4444; }
+        .brand-header h1, .product-price, .cart-price-sum { color: #BD4444; }
+        .btn-confirm-order, #order-success-modal .btn-confirm-order { background: #BD4444 !important; }
+        .btn-confirm-order:disabled { background: #F1DEC4 !important; }
+        .filter-pill.active { background: #F1DEC4; border-color: #F1DEC4; color: #BD4444; box-shadow: none; }
+        .toast { background: #BD4444; }
+        .product-img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--radius-sm); background: var(--c-butter); margin-bottom: 8px; }
         /* จอมือถือ: แสดงหมวดหมู่ครบทุกปุ่ม ไม่ต้องปัดข้าง (ไม่ตรึงด้านบน จะได้ไม่บังจอ) */
         @media (max-width: 640px) {
             .sticky-tools { position: static; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
             .sticky-tools .category-filter-wrap { flex-wrap: wrap; justify-content: center; overflow: visible; gap: 6px; }
             .sticky-tools .filter-pill { padding: 6px 11px; font-size: 13px; }
         }
+            :root { --c-primary: #BD4444; --c-peach: #BD4444; --c-text: #BD4444; --c-sub: #677E61; --c-bg: #FFFFFF; --c-card: #FFFFFF; --c-butter: #F1DEC4; --c-mint: #F1DEC4; --c-border: #F1DEC4; }
+        .product-card { border: 1px solid #F1DEC4; }
+        .toast { background: #BD4444; }
+        /* ===== คลีน: พื้นขาว เส้นครีม ตัวหนังสือแดงเข้ม มีสีทึบเฉพาะปุ่มหลัก ===== */
+        :root { --c-sub: #BD4444; --shadow: none; }
+        body, .container { background: #FFFFFF; }
+        * { box-shadow: none !important; text-shadow: none !important; }
+        .brand-header .slogan, .notice-line, .market-notice, .product-desc, .duo-banner-desc, .ship-hint { font-weight: 300; }
+        .market-notice, .fee-summary, .sauce-summary-box { background: #FFFFFF; border: none; }
+        .duo-banner-card { background: #FFFFFF; border: 1px solid #F1DEC4; }
+        .product-card, .delivery-section, .search-input { border: 1px solid #F1DEC4; }
+        .filter-pill { background: #FFFFFF; border: 1px solid #F1DEC4; }
+        .filter-pill.active { background: #BD4444; border-color: #BD4444; color: #FFFFFF; }
+        .btn-select-init, .btn-duo-open, .btn-locate, .btn-modal-close, .qty-btn { background: #FFFFFF; color: #BD4444; border: 1px solid #BD4444; }
+        .btn-select-init:disabled { background: #FFFFFF; border-color: #F1DEC4; color: #BD4444; opacity: 0.45; }
+        .stock-tag.in { display: none; }
+        .stock-tag.out { background: #FFFFFF; border: 1px solid #F1DEC4; }
+        .cart-bar, .bottom-bar { border-top: 1px solid #F1DEC4; }
+        /* ===== ธีม: ขาว + แดง #BD4444 (ราคา/ปุ่มหลัก) + เขียว #677E61 (ตัวหนังสือ/ปุ่มรอง) + ครีม #F1DEC4 (เส้นขอบ) ===== */
+        :root { --c-primary: #BD4444; --c-text: #677E61; --c-sub: #677E61; --c-border: #F1DEC4; --c-butter: #F1DEC4; }
+        .brand-header .slogan, .notice-line, .market-notice, .product-desc, .duo-banner-desc, .ship-hint { font-weight: 400; }
+        .product-title, .category-title, .duo-banner-title, .modal-title, .delivery-section h3, .filter-pill { color: #677E61; }
+        .filter-pill.active { background: #BD4444; border-color: #BD4444; color: #FFFFFF; }
+        .btn-select-init, .btn-duo-open, .btn-locate, .btn-modal-close, .qty-btn { color: #677E61; border-color: #73976A; }
+        .btn-select-init:active, .btn-duo-open:hover { background: #677E61; color: #FFFFFF; }
+        .btn-select-init:disabled { color: #677E61; border-color: #F1DEC4; }
+        .ship-fill { background: #73976A; }
+        .toast { background: #677E61; }
+        /* ===== พื้นครีมอ่อน การ์ดขาว ตัวหนังสือเขียวเข้ม (อ่านง่าย) ===== */
+        :root { --c-text: #36442F; --c-sub: #4C5A45; --c-bg: #F8EEDF; }
+        body, .container { background: #F8EEDF; }
+        .product-title, .category-title, .duo-banner-title, .modal-title, .delivery-section h3, .filter-pill { color: #36442F; }
+        .filter-pill.active { color: #FFFFFF; }
+        .btn-select-init, .btn-duo-open, .btn-locate, .btn-modal-close, .qty-btn { color: #36442F; border-color: #73976A; }
+        .btn-select-init:active, .btn-duo-open:hover { color: #FFFFFF; }
+        .product-card, .duo-banner-card, .delivery-section, .search-input, .filter-pill { background: #FFFFFF; }
+        .filter-pill.active { background: #BD4444; }
+        .product-desc, .notice-line, .market-notice, .brand-header .slogan, .duo-banner-desc { font-size: 14px; }
+        /* ===== พื้นขาว การ์ดครีมอ่อน ปุ่มสีทึบ ===== */
+        :root { --c-bg: #FFFFFF; }
+        body, .container { background: #FFFFFF; }
+        .product-card, .duo-banner-card, .market-notice { background: #F8EEDF; border-color: #F8EEDF; }
+        .search-input { background: #FFFFFF; border: 1.5px solid #73976A; }
+        .filter-pill, .btn-select-init, .btn-duo-open, .btn-locate, .btn-modal-close, .qty-btn { background: #677E61; border-color: #677E61; color: #FFFFFF; }
+        .filter-pill.active, .btn-duo-open, .btn-duo-open:hover { background: #BD4444; border-color: #BD4444; color: #FFFFFF; }
+        .btn-select-init:active { background: #36442F; border-color: #36442F; color: #FFFFFF; }
+        .btn-select-init:disabled { background: #FFFFFF; border-color: #F1DEC4; color: #677E61; opacity: 0.7; }
+        .stock-tag.out { background: #FFFFFF; }
     </style>
 </head>
 <body>
@@ -372,7 +429,7 @@
         </div>
 
         <div style="text-align:center; margin-bottom:12px;">
-            <button type="button" class="filter-pill" onclick="document.getElementById('fee-modal').style.display = 'flex'">🛵 เช็คค่าส่งก่อนสั่งได้ที่นี่</button>
+            <button type="button" class="filter-pill" onclick="document.getElementById('fee-modal').style.display = 'flex'">เช็คค่าส่งก่อนสั่งได้ที่นี่</button>
         </div>
 
         <div class="sticky-tools">
@@ -422,7 +479,7 @@
                 <label>ปักหมุดจุดจัดส่ง <span style="color:var(--c-primary);">*</span></label>
                 <div class="product-desc" id="map-help" style="margin-bottom:6px;">แตะบนแผนที่เพื่อปักหมุด หรือลากหมุดเพื่อปรับตำแหน่ง ระบบจะจำไว้ใช้ครั้งต่อไป</div>
                 <div id="delivery-map"></div>
-                <button type="button" class="btn-locate" onclick="useMyLocation()">📍 ใช้ตำแหน่งปัจจุบัน</button>
+                <button type="button" class="btn-locate" onclick="useMyLocation()">ใช้ตำแหน่งปัจจุบัน</button>
             </div>
             <div class="form-row">
                 <label for="cust-address">บ้านเลขที่ / ห้อง / จุดสังเกต</label>
@@ -448,14 +505,14 @@
         <div class="modal-card" style="text-align: center;">
             <div style="font-size: 34px; margin-bottom: 6px;">✨</div>
             <div class="modal-title" id="order-success-title">บันทึกออเดอร์เรียบร้อยแล้วค่ะ!</div>
-            <div id="order-cloud-warning" style="display:none; background:#fff3f0; border:1px solid #e8b4ab; color:#b3422f; border-radius:6px; padding:8px 10px; margin-top:8px; font-size:13px; line-height:1.5;"></div>
+            <div id="order-cloud-warning" style="display:none; background:#F1DEC4; border:1px solid #F1DEC4; color:#BD4444; border-radius:6px; padding:8px 10px; margin-top:8px; font-size:13px; line-height:1.5;"></div>
             <div style="line-height: 1.6; margin: 8px 0 14px; font-size: 13.5px;">
                 <span id="order-fee-line" style="color: var(--c-primary); font-weight: 700; font-size: 14.5px; white-space: pre-line;"></span><br>
                 <b>รบกวนรอทางร้านยืนยันคำสั่งซื้อค่ะ</b><br>
                 <span style="color: var(--c-sub); font-size: 12.5px;">แตะปุ่มด้านล่างเพื่อเปิดแชท Facebook ส่งรายการให้แอดมินยืนยันยอดได้ทันทีค่ะ</span>
             </div>
-            <div id="order-clipboard-box" style="background:#fffdf7; border:1px dashed var(--c-border); border-radius:6px; padding:10px; font-size:13px; text-align:left; max-height:150px; overflow-y:auto; margin-bottom:12px; white-space:pre-wrap;"></div>
-            <button class="btn-confirm-order" style="width:100%; margin-bottom:8px; background:#1877f2;" onclick="copyAndOpenFacebook()">📋 คัดลอก & เปิดแชท Facebook</button>
+            <div id="order-clipboard-box" style="background:#FFFFFF; border:1px dashed var(--c-border); border-radius:6px; padding:10px; font-size:13px; text-align:left; max-height:150px; overflow-y:auto; margin-bottom:12px; white-space:pre-wrap;"></div>
+            <button class="btn-confirm-order" style="width:100%; margin-bottom:8px; background:#BD4444;" onclick="copyAndOpenFacebook()">📋 คัดลอก & เปิดแชท Facebook</button>
             <button class="btn-modal-close" onclick="closeSuccessModal()">ปิดหน้าต่าง</button>
         </div>
     </div>
@@ -467,7 +524,7 @@
             <div class="modal-sub">เลือกรายการที่ชอบ <span id="duo-count-label" style="font-weight:700; color:var(--c-primary);">(0/2 อย่าง)</span></div>
             <div id="duo-fruit-list" style="overflow-y:auto; flex:1; max-height:240px; border:1px solid var(--c-border); border-radius:6px; margin-bottom:10px;"></div>
             
-            <div id="duo-sauce-sec" style="display:none; background:#fffdf7; border:1px solid var(--c-border); border-radius:6px; padding:8px 10px; margin-bottom:8px;">
+            <div id="duo-sauce-sec" style="display:none; background:#FFFFFF; border:1px solid var(--c-border); border-radius:6px; padding:8px 10px; margin-bottom:8px;">
                 <label style="font-size:13px; font-weight:600; display:block; margin-bottom:4px;">เลือกน้ำจิ้มฟรี 1 อย่าง:</label>
                 <select id="duo-sauce-select" onchange="calcDuoPrice()" style="width:100%; padding:6px; border:1px solid var(--c-border); border-radius:4px;">
                     <option value="พริกเกลือนัวร์ (ฟรี)">พริกเกลือนัวร์ (ฟรี)</option>
@@ -480,7 +537,7 @@
                 </select>
             </div>
 
-            <div id="duo-addon-sec" style="display:none; background:#fffdf7; border:1px solid var(--c-border); border-radius:6px; padding:8px 10px; margin-bottom:10px;">
+            <div id="duo-addon-sec" style="display:none; background:#FFFFFF; border:1px solid var(--c-border); border-radius:6px; padding:8px 10px; margin-bottom:10px;">
                 <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px;">
                     <input type="checkbox" id="duo-addon-check" onchange="calcDuoPrice()">
                     <span>เพิ่มน้ำผึ้งและมูสลี่ (สำหรับอะโวคาโด้) <b>+15 บาท</b></span>
@@ -519,7 +576,7 @@
                 <tr><td>ไม่เกิน 11 กม.</td><td>500฿</td><td>40฿</td></tr>
                 <tr><td>ทุกๆ 2 กม. ถัดไป</td><td>+100฿</td><td>+20฿</td></tr>
             </table>
-            <button type="button" class="btn-confirm-order" style="width:100%; margin-top:12px;" onclick="closeFeeModal(); document.getElementById('delivery-map').scrollIntoView({ block: 'center' })">📍 ปักหมุดดูค่าส่งของฉัน</button>
+            <button type="button" class="btn-confirm-order" style="width:100%; margin-top:12px;" onclick="closeFeeModal(); document.getElementById('delivery-map').scrollIntoView({ block: 'center' })">ปักหมุดดูค่าส่งของฉัน</button>
             <button type="button" class="btn-modal-close" onclick="closeFeeModal()">ปิด</button>
         </div>
     </div>
@@ -532,10 +589,10 @@
             <div class="modal-title" id="sauce-prod-title">เลือกน้ำจิ้ม</div>
             <div class="modal-sub">สำหรับ <span id="sauce-box-label" style="font-weight:600; color:var(--c-text);">กล่องที่ 1</span></div>
             <button class="sauce-btn" onclick="selectSauce('ไม่รับน้ำจิ้ม')">ไม่รับน้ำจิ้ม</button>
-            <button class="sauce-btn" onclick="selectSauce('พริกเกลือนัวร์ (ฟรี)')">พริกเกลือนัวร์ <span style="color:#2e7d32;">ฟรี</span></button>
-            <button class="sauce-btn" onclick="selectSauce('พริกเกลือกะปิแห้ง (ฟรี)')">พริกเกลือกะปิแห้ง <span style="color:#2e7d32;">ฟรี</span></button>
-            <button class="sauce-btn" onclick="selectSauce('พริกเกลือลาวแซ่บ (ฟรี)')">พริกเกลือลาวแซ่บ <span style="color:#2e7d32;">ฟรี</span></button>
-            <button class="sauce-btn" onclick="selectSauce('น้ำจิ้มบ๊วยเค็ม (ฟรี)')">น้ำจิ้มบ๊วยเค็ม <span style="color:#2e7d32;">ฟรี</span></button>
+            <button class="sauce-btn" onclick="selectSauce('พริกเกลือนัวร์ (ฟรี)')">พริกเกลือนัวร์ <span style="color:#BD4444;">ฟรี</span></button>
+            <button class="sauce-btn" onclick="selectSauce('พริกเกลือกะปิแห้ง (ฟรี)')">พริกเกลือกะปิแห้ง <span style="color:#BD4444;">ฟรี</span></button>
+            <button class="sauce-btn" onclick="selectSauce('พริกเกลือลาวแซ่บ (ฟรี)')">พริกเกลือลาวแซ่บ <span style="color:#BD4444;">ฟรี</span></button>
+            <button class="sauce-btn" onclick="selectSauce('น้ำจิ้มบ๊วยเค็ม (ฟรี)')">น้ำจิ้มบ๊วยเค็ม <span style="color:#BD4444;">ฟรี</span></button>
             <button class="sauce-btn" onclick="selectSauce('กะปิปลาร้า (+20 บาท)')">กะปิปลาร้า <span style="color:var(--c-primary);">+20 บาท</span></button>
             <button class="sauce-btn" onclick="selectSauce('กะปิหวาน (+20 บาท)')">กะปิหวาน <span style="color:var(--c-primary);">+20 บาท</span></button>
             <button class="btn-modal-close" onclick="closeSauceModal()">ปิด</button>
@@ -620,7 +677,7 @@
         function feeText(goods) {
             const fee = deliveryFee(goods);
             if (fee === null) return '** ยังไม่รวมค่าจัดส่ง (ร้านจะแจ้งให้ทราบ) **';
-            return `ค่าส่ง${pin.estimated ? 'โดยประมาณ' : ''} (${pin.km} กม.): ${fee ? fee + ' บาท' : 'ฟรี'}\nรวมทั้งหมด: ${goods + fee} บาท`;
+            return `ค่าส่ง (${pin.km} กม.): ${fee ? fee + ' บาท' : 'ฟรี'}\nรวมทั้งหมด: ${goods + fee} บาท`;
         }
         function setPin(lat, lng, pan) {
             pin = { lat: lat, lng: lng };
@@ -675,7 +732,7 @@
             const center = pin || STORE_LOCATION;
             map = L.map('delivery-map').setView([center.lat, center.lng], pin ? 15 : STORE_LOCATION ? 13 : 11);
             L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(map);
-            if (STORE_LOCATION) L.circleMarker([STORE_LOCATION.lat, STORE_LOCATION.lng], { radius: 9, color: '#800020', fillOpacity: 0.9 }).addTo(map).bindTooltip('ร้านปอกใส่ปาก');
+            if (STORE_LOCATION) L.circleMarker([STORE_LOCATION.lat, STORE_LOCATION.lng], { radius: 9, color: '#BD4444', fillOpacity: 0.9 }).addTo(map).bindTooltip('ร้านปอกใส่ปาก');
             map.on('click', e => { const p = e.latlng.wrap(); pinnedByUser = true; setPin(p.lat, p.lng); });
             if (pin) showMarker();
         }
@@ -758,6 +815,13 @@
                 available: toBool(i.available),
                 hasSauce: toBool(i.hasSauce)
             });
+        }
+        // ลิงก์รูปจากคอลัมน์ image ในชีทเมนู (ลิงก์แชร์ของ Google Drive จะถูกแปลงเป็นลิงก์รูปให้)
+        function imageUrl(value) {
+            const url = String(value || '').trim();
+            if (!/^https:\/\//i.test(url)) return '';
+            const drive = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=)([\w-]+)/);
+            return drive ? `https://drive.google.com/thumbnail?id=${drive[1]}&sz=w600` : url;
         }
         function sauceExtra(sauce) {
             return String(sauce || '').includes('+20') ? 20 : 0;
@@ -904,7 +968,7 @@
                 applyMenu(data);
             } catch(e) {
                 if (menuReady) { showToast('อัปเดตเมนูล่าสุดไม่ได้ กำลังแสดงรายการที่บันทึกไว้ค่ะ'); return; }
-                document.getElementById('menu-container').innerHTML = '<div style="text-align:center; padding:30px; color:#800020;">ไม่สามารถโหลดรายการสินค้าได้<br><button class="btn-duo-open" style="margin-top:10px;" onclick="menuRefresh = loadMenu()">ลองใหม่</button></div>';
+                document.getElementById('menu-container').innerHTML = '<div style="text-align:center; padding:30px; color:#BD4444;">ไม่สามารถโหลดรายการสินค้าได้<br><button class="btn-duo-open" style="margin-top:10px;" onclick="menuRefresh = loadMenu()">ลองใหม่</button></div>';
             }
         }
 
@@ -1042,6 +1106,7 @@
 
                 card.innerHTML = `
                     <div>
+                        ${imageUrl(item.image) ? `<img class="product-img" src="${esc(imageUrl(item.image))}" alt="${esc(item.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
                         <div class="product-title">${esc(item.name)}</div>
                         <div class="product-price">${item.price > 0 ? esc(item.price) + ' บาท' : 'ฟรี'}</div>
                         ${item.detail ? `<div class="product-desc">${esc(item.detail)}</div>` : ''}
@@ -1377,10 +1442,10 @@
                 contents: {
                     type: 'bubble', size: 'mega',
                     header: {
-                        type: 'box', layout: 'vertical', backgroundColor: '#800020', paddingAll: '16px',
+                        type: 'box', layout: 'vertical', backgroundColor: '#BD4444', paddingAll: '16px',
                         contents: [
                             txt('ปอกใส่ปาก', { color: '#ffffff', weight: 'bold', size: 'xl', align: 'center' }),
-                            txt('รายการสั่งซื้อสินค้าออนไลน์', { color: '#F3E6D5', size: 'xs', align: 'center', margin: 'xs' })
+                            txt('รายการสั่งซื้อสินค้าออนไลน์', { color: '#F1DEC4', size: 'xs', align: 'center', margin: 'xs' })
                         ]
                     },
                     body: {
@@ -1391,7 +1456,7 @@
                                 type: 'box', layout: 'horizontal', margin: 'lg',
                                 contents: [
                                     txt('รวมค่าสินค้า', { weight: 'bold', size: 'md', flex: 3, gravity: 'center' }),
-                                    txt(`${o.total} บาท`, { weight: 'bold', size: 'xl', color: '#800020', align: 'end', flex: 4, wrap: false })
+                                    txt(`${o.total} บาท`, { weight: 'bold', size: 'xl', color: '#BD4444', align: 'end', flex: 4, wrap: false })
                                 ]
                             }
                         ])
@@ -1447,9 +1512,9 @@
             const channel = isLiff ? 'LINE' : 'Web / Facebook';
 
             const delivery = feeText(total);
-            // ค่าส่งใส่ไว้ในหมายเหตุด้วย ร้านจึงเห็นได้โดยไม่ต้องแก้หลังบ้าน
+            // หมายเหตุมีเฉพาะข้อความที่ลูกค้าพิมพ์ ค่าส่งส่งแยกในช่อง deliveryFee
             const cloud = await sendOrderToCloud({
-                name: name, phone: phone, address: place, note: [delivery.replace('\n', ' / '), note].filter(Boolean).join(' | '), channel: channel,
+                name: name, phone: phone, address: place, note: note, channel: channel,
                 location: pin ? { lat: pin.lat, lng: pin.lng } : null, distanceKm: hasDistance() ? pin.km : null, deliveryFee: deliveryFee(total),
                 items: lines.map(l => ({ id: l.id, name: l.name, price: l.price, qty: l.qty, sauces: l.sauces }))
             });
