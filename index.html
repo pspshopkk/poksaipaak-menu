@@ -412,6 +412,10 @@
         .btn-select-init:active { background: #36442F; border-color: #36442F; color: #FFFFFF; }
         .btn-select-init:disabled { background: #FFFFFF; border-color: #F1DEC4; color: #677E61; opacity: 0.7; }
         .stock-tag.out { background: #FFFFFF; }
+        .notice-list { margin: 0; padding-left: 18px; text-align: left; font-size: 13.5px; line-height: 1.7; color: #36442F; }
+        .notice-list li + li { margin-top: 6px; }
+        .notice-list li::marker { color: #BD4444; }
+        .notice-list mark { background: none; color: #BD4444; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
     </style>
 </head>
 <body>
@@ -424,8 +428,11 @@
         </div>
 
         <div class="market-notice">
-            <div class="notice-line">เนื่องจากราคาผลไม้เปลี่ยนแปลงตลอด ทางร้านขออนุญาตปรับปริมาณให้เหมาะสมกับต้นทุน</div>
-            <div class="notice-line">เพื่อให้ได้ผลไม้คุณภาพดีที่สุดสำหรับคุณลูกค้าทุกท่านค่ะ</div>
+            <ul class="notice-list">
+                <li>ทางร้านขอ<mark>ปรับรายการและราคาผลไม้บางส่วน</mark>ตามต้นทุนฤดูกาล เพื่อให้คงคุณภาพและความสดใหม่เหมือนเดิม ขอบคุณลูกค้าทุกท่านที่สนับสนุนค่ะ</li>
+                <li><mark>เซ็ตของขวัญ จัดเบรก</mark> มีกล่องกระดาษ / กล่องใส และกล่องอื่น ๆ หลายชนิดให้ลูกค้าเลือก สามารถทักสอบถามได้ค่ะ</li>
+                <li>เราคัดสรรและจัดเตรียมเองทุกขั้นตอนอย่างเต็มที่ รบกวนลูกค้า<mark>ทักแชตสั่งล่วงหน้าและจองคิวไว้ก่อน</mark> เพื่อให้ทางร้านดูแลออเดอร์ของคุณได้อย่างดีที่สุดค่ะ 🙏✨</li>
+            </ul>
         </div>
 
         <div style="text-align:center; margin-bottom:12px;">
