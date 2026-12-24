@@ -4,8 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ปอกใส่ปาก - ผลไม้พร้อมทาน</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://script.google.com">
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <script defer charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
     <style>
         :root {
             --c-primary: #DE7272;
@@ -214,6 +217,138 @@
         }
         .duo-fruit-row:last-child { border-bottom: none; }
         .duo-fruit-row input { width: 18px; height: 18px; cursor: pointer; }
+
+        .sticky-tools { position: sticky; top: 0; z-index: 50; background: var(--c-bg); padding: 8px 0; margin-bottom: 8px; }
+        .search-input {
+            width: 100%; max-width: 520px; display: block; margin: 0 auto 8px; padding: 10px 16px;
+            border: 1.5px solid var(--c-border); border-radius: 20px; background: #fff; font-size: 16px;
+        }
+        .search-input:focus { outline: none; border-color: var(--c-primary); }
+        .sticky-tools .category-filter-wrap { margin-bottom: 0; padding-bottom: 4px; }
+        button.filter-pill { font-family: inherit; }
+        @media (max-width: 640px) {
+            .sticky-tools .category-filter-wrap { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; }
+        }
+        .btn-reorder {
+            display: none; width: 100%; margin-bottom: 12px; padding: 11px; cursor: pointer; font-weight: 600;
+            background: var(--c-butter); border: 1px solid var(--c-peach); border-radius: var(--radius-sm); color: #5a4b10;
+        }
+        .form-row input, .form-row textarea { font-size: 16px; }
+        .cart-inner { gap: 10px; }
+        .cart-summary { background: none; border: none; text-align: left; cursor: pointer; flex: 1; min-width: 0; }
+        .ship-hint { font-size: 12.5px; color: var(--c-sub); }
+        .ship-track { height: 5px; background: var(--c-border); border-radius: 3px; max-width: 260px; overflow: hidden; }
+        .ship-fill { height: 100%; width: 0; background: var(--c-primary); transition: width 0.3s; }
+        .cart-line { padding: 10px 0; border-bottom: 1px solid var(--c-border); }
+        .cart-line-main { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .cart-line-qty { display: flex; align-items: center; gap: 8px; }
+        .toast {
+            position: fixed; left: 50%; bottom: 100px; transform: translateX(-50%); z-index: 2000;
+            background: #2d2d2d; color: #fff; padding: 10px 16px; border-radius: var(--radius-sm);
+            width: max-content; max-width: calc(100% - 32px); text-align: center; opacity: 0;
+            pointer-events: none; transition: opacity 0.2s;
+        }
+        .toast.show { opacity: 0.95; }
+        #delivery-map { height: 280px; border: 1.5px solid var(--c-border); border-radius: var(--radius-sm); background: #f0ebe1; position: relative; z-index: 0; isolation: isolate; }
+        .btn-locate { margin: 8px 0; padding: 9px 14px; border: none; border-radius: var(--radius-sm); background: var(--c-mint); color: #1a4f43; font-weight: 600; cursor: pointer; }
+        .fee-summary { background: #fffdf2; border: 1px solid var(--c-butter); border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 14px; white-space: pre-line; }
+        .fee-table { width: 100%; border-collapse: collapse; }
+        .fee-table th, .fee-table td { padding: 6px 4px; border-bottom: 1px solid var(--c-border); }
+        .form-row input:read-only, .form-row textarea:read-only { background: #f4f1ea; color: var(--c-sub); }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+        /* ===== ธีมโมเดิร์น (v8) ===== */
+        :root {
+            --c-primary: #D9605F; --c-bg: #FAF8F5; --c-text: #24211F; --c-sub: #7A736D; --c-border: #EEE9E3;
+            --radius-sm: 12px; --radius-md: 18px;
+            --shadow: 0 1px 2px rgba(60,40,30,0.04), 0 4px 16px rgba(60,40,30,0.06);
+        }
+        body { -webkit-font-smoothing: antialiased; line-height: 1.5; }
+        .container { padding: 12px 14px; }
+
+        .brand-header { padding: 4px 0 8px; }
+        .brand-logo { width: 84px; height: 84px; margin-bottom: 0; }
+        .brand-header h1 { font-size: 30px; }
+        .brand-header .slogan { font-size: 13.5px; font-weight: 400; color: var(--c-sub); margin-top: 0; }
+        .market-notice { border: none; background: #FFF4E6; box-shadow: none; padding: 9px 14px; margin: 8px auto 12px; }
+        .notice-line { display: inline; font-size: 12.5px; }
+
+        .filter-pill { border: none; box-shadow: var(--shadow); padding: 7px 14px; font-size: 13.5px; }
+        .filter-pill.active { box-shadow: 0 4px 12px rgba(217,96,95,0.3); }
+        .sticky-tools { background: rgba(250,248,245,0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+        .search-input { border: none; box-shadow: var(--shadow); }
+        .search-input:focus { box-shadow: 0 0 0 2px var(--c-primary); }
+        .btn-reorder { border: none; background: #FFF1C9; }
+
+        .category-title { font-size: 16px; color: var(--c-text); margin: 18px 0 10px; }
+        .category-title::after { display: none; }
+        .duo-banner-card { border: none; background: linear-gradient(135deg, #E6F6F1, #FFF8E8); box-shadow: none; padding: 14px 16px; }
+
+        .product-grid { gap: 10px; }
+        .product-card { border: none; box-shadow: var(--shadow); padding: 12px; min-height: 0; }
+        .product-card:hover { box-shadow: 0 8px 22px rgba(60,40,30,0.1); }
+        .product-title { font-size: 14.5px; }
+        .product-desc { font-size: 12.5px; }
+        .stock-tag { font-size: 11px; padding: 1px 8px; border-radius: 10px; }
+        .stock-tag.in { background: #EAF5EC; }
+        .stock-tag.out { background: #EFEDEA; }
+        .qty-controls { margin-top: 10px; }
+        .btn-select-init { background: #FCEDEC; color: var(--c-primary); border-radius: 20px; }
+        .btn-select-init:active { background: var(--c-primary); color: #fff; }
+        .qty-btn { border: none; border-radius: 50%; background: #F3EFEA; color: var(--c-text); }
+
+        .delivery-section { border: none; box-shadow: var(--shadow); padding: 16px; margin-top: 22px; }
+        .delivery-section h3, .modal-title { color: var(--c-text); }
+        .form-row input, .form-row textarea { border: 1px solid var(--c-border); background: #FBFAF8; }
+        .store-policy { font-size: 12.5px; line-height: 1.7; }
+
+        .floating-cart-bar {
+            border: none; border-radius: 22px 22px 0 0; box-shadow: 0 -6px 24px rgba(60,40,30,0.1);
+            padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        }
+        .btn-confirm-order { border-radius: 24px; }
+        .modal-overlay { backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+        .modal-card { border-radius: 22px; }
+        .sticky-tools .category-filter-wrap { scrollbar-width: none; }
+        .sticky-tools .category-filter-wrap::-webkit-scrollbar { display: none; }
+        /* คำอธิบายสินค้าย่อเหลือ 2 บรรทัด แตะเพื่ออ่านต่อ */
+        .product-card .product-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; cursor: pointer; }
+        .product-card .product-desc.open { display: block; }
+
+        /* ===== สีประจำร้าน: แดงเข้ม ครีม ขาวครีม ชมพูแดง ===== */
+        :root {
+            --c-primary: #800020; --c-peach: #D35062; --c-butter: #F3E6D5; --c-mint: #F3E6D5;
+            --c-bg: #FFF9F4; --c-card: #FFFFFF; --c-text: #3D1119; --c-sub: #85646A; --c-border: #F3E6D5;
+            --shadow: 0 1px 2px rgba(128,0,32,0.05), 0 4px 16px rgba(128,0,32,0.07);
+        }
+        .market-notice, .btn-reorder, .sauce-summary-box, .fee-summary, .duo-banner-card { background: var(--c-butter); border-color: var(--c-butter); color: var(--c-text); }
+        .brand-logo { filter: drop-shadow(0 4px 10px rgba(128,0,32,0.2)); }
+        .sticky-tools { background: rgba(255,249,244,0.92); }
+        .filter-pill.active { box-shadow: 0 4px 12px rgba(128,0,32,0.25); }
+        .product-card:hover { box-shadow: 0 8px 22px rgba(128,0,32,0.1); }
+        .product-card.disabled { background: var(--c-bg); }
+        .duo-banner-price { color: #D35062; }
+        .btn-duo-open { background: #D35062; color: #fff; border-radius: 24px; }
+        .btn-duo-open:hover { background: var(--c-primary); }
+        .btn-duo-delete, .sauce-change-btn { color: #D35062; }
+        .stock-tag.in { background: var(--c-butter); color: var(--c-primary); }
+        .stock-tag.out { background: var(--c-butter); color: var(--c-sub); }
+        .btn-select-init { background: var(--c-butter); color: var(--c-primary); }
+        .btn-select-init:active { background: var(--c-primary); }
+        .btn-select-init:disabled, .btn-confirm-order:disabled { background: #E6D6CB; color: var(--c-sub); }
+        .qty-btn { background: var(--c-butter); color: var(--c-primary); }
+        .btn-locate, .btn-modal-close { background: var(--c-butter); color: var(--c-primary); }
+        .sauce-btn, .form-row input, .form-row textarea { background: var(--c-bg); color: var(--c-text); }
+        .sauce-btn span { color: #D35062 !important; }
+        .form-row input:read-only, .form-row textarea:read-only { background: var(--c-butter); color: var(--c-sub); }
+        #duo-sauce-sec, #duo-addon-sec, #order-clipboard-box { background: var(--c-bg) !important; }
+        #order-cloud-warning { background: var(--c-butter) !important; border-color: #D35062 !important; color: var(--c-primary) !important; }
+        #order-success-modal .btn-confirm-order { background: var(--c-primary) !important; }
+        #delivery-map { background: var(--c-butter); }
+        .leaflet-marker-icon { filter: hue-rotate(140deg); }
+        .leaflet-container a { color: var(--c-primary); }
+        .toast { background: var(--c-text); }
+        .leaflet-attribution-flag { display: none !important; }
     </style>
 </head>
 <body>
@@ -230,16 +365,23 @@
             <div class="notice-line">เพื่อให้ได้ผลไม้คุณภาพดีที่สุดสำหรับคุณลูกค้าทุกท่านค่ะ</div>
         </div>
 
-        <div class="category-filter-wrap" id="category-filter-bar">
-            <div class="filter-pill active" onclick="setCategoryFilter('all', this)">ทั้งหมด</div>
-            <div class="filter-pill" onclick="setCategoryFilter('เมนูแนะนำตามฤดูกาล', this)">เมนูแนะนำตามฤดูกาล</div>
-            <div class="filter-pill" onclick="setCategoryFilter('ผลไม้นำเข้าพรีเมี่ยม', this)">ผลไม้นำเข้าพรีเมี่ยม</div>
-            <div class="filter-pill" onclick="setCategoryFilter('เมนูผลไม้ทานเพลิน', this)">เมนูผลไม้ทานเพลิน</div>
-            <div class="filter-pill" onclick="setCategoryFilter('เมนูผลไม้สุขภาพ', this)">เมนูผลไม้สุขภาพ</div>
-            <div class="filter-pill" onclick="setCategoryFilter('เมนูแซ่บๆ', this)">เมนูแซ่บๆ</div>
-            <div class="filter-pill" onclick="setCategoryFilter('duo', this)">กล่องดูโอ้</div>
-            <div class="filter-pill" onclick="setCategoryFilter('พริกเกลือและน้ำจิ้ม', this)">พริกเกลือและน้ำจิ้ม</div>
-            <div class="filter-pill" onclick="setCategoryFilter('บริการเสริมอื่น ๆ', this)">บริการเสริมอื่น ๆ</div>
+        <div style="text-align:center; margin-bottom:12px;">
+            <button type="button" class="filter-pill" onclick="document.getElementById('fee-modal').style.display = 'flex'">🛵 เช็คค่าส่งก่อนสั่งได้ที่นี่</button>
+        </div>
+
+        <div class="sticky-tools">
+            <input type="search" class="search-input" id="menu-search" placeholder="ค้นหาผลไม้..." aria-label="ค้นหาผลไม้" oninput="handleSearch(this.value)">
+            <div class="category-filter-wrap" id="category-filter-bar">
+                <button type="button" class="filter-pill active" onclick="setCategoryFilter('all', this)">ทั้งหมด</button>
+                <button type="button" class="filter-pill" onclick="setCategoryFilter('เมนูแนะนำตามฤดูกาล', this)">เมนูแนะนำตามฤดูกาล</button>
+                <button type="button" class="filter-pill" onclick="setCategoryFilter('ผลไม้นำเข้าพรีเมี่ยม', this)">ผลไม้นำเข้าพรีเมี่ยม</button>
+                <button type="button" class="filter-pill" onclick="setCategoryFilter('เมนูผลไม้ทานเพลิน', this)">เมนูผลไม้ทานเพลิน</button>
+                <button type="button" class="filter-pill" onclick="setCategoryFilter('เมนูผลไม้สุขภาพ', this)">เมนูผลไม้สุขภาพ</button>
+                <button type="button" class="filter-pill" onclick="setCategoryFilter('เมนูแซ่บๆ', this)">เมนูแซ่บๆ</button>
+                <button type="button" class="filter-pill" onclick="setCategoryFilter('duo', this)">กล่องดูโอ้</button>
+                <button type="button" class="filter-pill" onclick="setCategoryFilter('พริกเกลือและน้ำจิ้ม', this)">พริกเกลือและน้ำจิ้ม</button>
+                <button type="button" class="filter-pill" onclick="setCategoryFilter('บริการเสริมอื่น ๆ', this)">บริการเสริมอื่น ๆ</button>
+            </div>
         </div>
 
         <div id="duo-section-wrap">
@@ -269,10 +411,19 @@
                 <label>ชื่อลูกค้า <span style="color:var(--c-primary);">*</span></label>
                 <input type="text" id="cust-name" placeholder="ระบุชื่อจริงหรือชื่อเรียก" autocomplete="name" oninput="markTyped('name', this)">
             </div>
+            <div class="product-desc" id="member-note" style="display:none; margin-bottom:14px;">✓ ใช้ข้อมูลเดิมของเบอร์นี้ หากต้องการแก้ไข กรุณาแจ้งร้านในแชทค่ะ</div>
             <div class="form-row">
-                <label>สถานที่จัดส่ง <span style="color:var(--c-primary);">*</span></label>
-                <textarea id="cust-address" rows="2" placeholder="บ้านเลขที่, ถนน/ซอย, จุดสังเกต หรือพิกัดจัดส่ง" autocomplete="street-address" oninput="markTyped('addr', this)"></textarea>
+                <label>ปักหมุดจุดจัดส่ง <span style="color:var(--c-primary);">*</span></label>
+                <div class="product-desc" id="map-help" style="margin-bottom:6px;">แตะบนแผนที่เพื่อปักหมุด หรือลากหมุดเพื่อปรับตำแหน่ง ระบบจะจำไว้ใช้ครั้งต่อไป</div>
+                <div id="delivery-map"></div>
+                <button type="button" class="btn-locate" onclick="useMyLocation()">📍 ใช้ตำแหน่งปัจจุบัน</button>
             </div>
+            <div class="form-row">
+                <label for="cust-address">บ้านเลขที่ / ห้อง / จุดสังเกต</label>
+                <textarea id="cust-address" rows="2" placeholder="เช่น บ้านเลขที่ 12 ประตูรั้วสีขาว" autocomplete="street-address" oninput="markTyped('addr', this)"></textarea>
+            </div>
+            <div class="fee-summary" id="fee-summary" aria-live="polite"></div>
+            <div class="product-desc" style="margin-bottom:14px;">🕒 ทางร้านจะแจ้งรอบจัดส่งที่คุณจะได้รับหลังยืนยันออเดอร์ค่ะ</div>
             <div class="form-row">
                 <label>หมายเหตุเพิ่มเติม (ถ้ามี)</label>
                 <input type="text" id="cust-note" placeholder="ข้อความเพิ่มเติมถึงร้าน">
@@ -280,10 +431,9 @@
         </div>
 
         <div class="store-policy">
-            ・ร้านออกส่งทุกวันเป็นรอบๆ รบกวนสั่งล่วงหน้าเพื่อให้จัดคิวออกส่งนะคะ<br>
-            ・ขั้นต่ำออกส่ง 150฿ สั่งครบ 200฿ ส่งฟรี 7 กิโลเมตรแรกค่ะ<br>
-            ・สามารถเรียก Grab จัดส่งด่วนได้ คิดค่าส่งตามจริงในแอปค่ะ<br>
-            ... ขอบพระคุณที่อุดหนุนผลไม้ร้านปอกใส่ปากค่ะ ...
+            <div>ร้านออกส่งทุกวัน รบกวนลูกค้าสั่งล่วงหน้าเพื่อเช็คคิวและรอบส่งค่ะ</div>
+            <div>ส่งขั้นต่ำ 150฿ | ออเดอร์ส่งด่วน สามารถเรียก Grab ไปส่งได้ ค่าส่งตามแอปนะคะ</div>
+            <div style="margin-top:8px;">ขอบคุณลูกค้าที่ให้ร้านเราดูแลมื้อผลไม้ค่ะ</div>
         </div>
     </div>
 
@@ -294,7 +444,7 @@
             <div class="modal-title" id="order-success-title">บันทึกออเดอร์เรียบร้อยแล้วค่ะ!</div>
             <div id="order-cloud-warning" style="display:none; background:#fff3f0; border:1px solid #e8b4ab; color:#b3422f; border-radius:6px; padding:8px 10px; margin-top:8px; font-size:13px; line-height:1.5;"></div>
             <div style="line-height: 1.6; margin: 8px 0 14px; font-size: 13.5px;">
-                <span style="color: var(--c-primary); font-weight: 700; font-size: 14.5px;">** ยังไม่รวมค่าจัดส่ง **</span><br>
+                <span id="order-fee-line" style="color: var(--c-primary); font-weight: 700; font-size: 14.5px; white-space: pre-line;"></span><br>
                 <b>รบกวนรอทางร้านยืนยันคำสั่งซื้อค่ะ</b><br>
                 <span style="color: var(--c-sub); font-size: 12.5px;">แตะปุ่มด้านล่างเพื่อเปิดแชท Facebook ส่งรายการให้แอดมินยืนยันยอดได้ทันทีค่ะ</span>
             </div>
@@ -342,6 +492,34 @@
         </div>
     </div>
 
+    <!-- Modal ตะกร้า (ต้องอยู่ก่อน Modal น้ำจิ้ม เพื่อให้น้ำจิ้มซ้อนทับด้านบน) -->
+    <div class="modal-overlay" id="cart-modal">
+        <div class="modal-card" style="display:flex; flex-direction:column; max-height:85vh;">
+            <div class="modal-title">ตะกร้าของคุณ</div>
+            <div id="cart-lines" style="overflow-y:auto; flex:1; margin:8px 0;"></div>
+            <button type="button" class="btn-modal-close" onclick="closeCartModal()">เลือกสินค้าต่อ</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="fee-modal">
+        <div class="modal-card" style="text-align:center;">
+            <div class="modal-title">ค่าจัดส่ง</div>
+            <div class="modal-sub">ขั้นต่ำออกส่ง 150฿ · คิดระยะจากร้านถึงหมุดของคุณ</div>
+            <table class="fee-table">
+                <tr><th>ระยะ</th><th>ส่งฟรีเมื่อครบ</th><th>ไม่ครบคิด</th></tr>
+                <tr><td>ไม่เกิน 5 กม.</td><td>200฿</td><td>10฿</td></tr>
+                <tr><td>ไม่เกิน 7 กม.</td><td>300฿</td><td>20฿</td></tr>
+                <tr><td>ไม่เกิน 9 กม.</td><td>400฿</td><td>30฿</td></tr>
+                <tr><td>ไม่เกิน 11 กม.</td><td>500฿</td><td>40฿</td></tr>
+                <tr><td>ทุกๆ 2 กม. ถัดไป</td><td>+100฿</td><td>+20฿</td></tr>
+            </table>
+            <button type="button" class="btn-confirm-order" style="width:100%; margin-top:12px;" onclick="closeFeeModal(); document.getElementById('delivery-map').scrollIntoView({ block: 'center' })">📍 ปักหมุดดูค่าส่งของฉัน</button>
+            <button type="button" class="btn-modal-close" onclick="closeFeeModal()">ปิด</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
     <!-- Modal น้ำจิ้ม -->
     <div class="modal-overlay" id="sauce-modal">
         <div class="modal-card">
@@ -360,17 +538,19 @@
 
     <div class="floating-cart-bar">
         <div class="cart-inner">
-            <div>
-                <div style="font-size:13px; color:var(--c-sub);">รวม <b id="total-qty" style="color:var(--c-text);">0</b> รายการ</div>
+            <button type="button" class="cart-summary" onclick="openCartModal()">
+                <div style="font-size:13px; color:var(--c-sub);">รวม <b id="total-qty" style="color:var(--c-text);">0</b> รายการ · <u>ดูตะกร้า</u></div>
                 <div class="cart-price-sum" id="total-price">0 บาท</div>
-            </div>
+                <div class="ship-hint" id="ship-hint"></div>
+                <div class="ship-track"><div class="ship-fill" id="ship-fill"></div></div>
+            </button>
             <button class="btn-confirm-order" id="btn-submit-order" onclick="submitOrder()">ยืนยันการสั่งซื้อ</button>
         </div>
     </div>
 
     <script>
-        const MENU_API_URL = 'https://script.google.com/macros/s/AKfycbyQYkZ_hTjm6OWusr74xDWF3IOuH4LBxSS2bTDyWfOMpslYC1Rcd0UHYDvCQBoS0RTj/exec';
-        const ORDER_API_URL = 'https://script.google.com/macros/s/AKfycbyQYkZ_hTjm6OWusr74xDWF3IOuH4LBxSS2bTDyWfOMpslYC1Rcd0UHYDvCQBoS0RTj/exec';
+        const MENU_API_URL = 'https://script.google.com/macros/s/AKfycbx9qg8kmUI72zrp_GYcujFYlnSpiAVu3OGCknhvmAba_fs5FO9RGBbqWzNo6FJwMfhB/exec';
+        const ORDER_API_URL = 'https://script.google.com/macros/s/AKfycbx9qg8kmUI72zrp_GYcujFYlnSpiAVu3OGCknhvmAba_fs5FO9RGBbqWzNo6FJwMfhB/exec';
         const MY_LIFF_ID = '2011847809-BCDUYMKz';
         const FB_PAGE_URL = 'https://m.me/poksai.pak';
 
@@ -392,6 +572,163 @@
         let isSubmitting = false, lookupTimer = null, lookupSeq = 0;
         const DEFAULT_SAUCE = 'พริกเกลือนัวร์ (ฟรี)';
         const PREMIUM_CATEGORY = 'ผลไม้นำเข้าพรีเมี่ยม';
+        // ===== ตั้งค่าการจัดส่ง =====
+        // พิกัดร้าน (ต้นทาง) เช่น { lat: 13.123456, lng: 100.123456 } คัดลอกได้จาก Google Maps โดยคลิกขวาที่ร้าน
+        const STORE_LOCATION = { lat: 16.433985749023467, lng: 102.89196738285203 };
+        const USE_SERVER_DISTANCE = false; // เปลี่ยนเป็น true หลังติดตั้ง apps-script-distance.gs เพื่อใช้ระยะทางตามถนนจริง
+        const ROAD_FACTOR = 1.3;           // ใช้ประมาณระยะถนนจากระยะเส้นตรง
+        const MIN_DELIVERY = 150;
+        const DELIVERY_TIERS = [
+            { maxKm: 5, freeAt: 200, fee: 10 },
+            { maxKm: 7, freeAt: 300, fee: 20 },
+            { maxKm: 9, freeAt: 400, fee: 30 },
+            { maxKm: 11, freeAt: 500, fee: 40 }
+        ];
+        // เกินขั้นสุดท้าย: ทุก ๆ FAR_STEP_KM ยอดส่งฟรีและค่าส่งเพิ่มขึ้นตามนี้
+        const FAR_STEP_KM = 2, FAR_STEP_FREE_AT = 100, FAR_STEP_FEE = 20;
+        const KEY_PIN = 'poksai_pin';
+        let pin = null, map = null, marker = null, distanceJob = null, pinnedByUser = false;
+
+        function stripPinText(address) {
+            return String(address || '').replace(/\s*\|?\s*พิกัด: https?:\S+/g, '').trim();
+        }
+        function estimateKm(a, b) {
+            const rad = d => d * Math.PI / 180;
+            const h = Math.sin(rad(b.lat - a.lat) / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(rad(b.lng - a.lng) / 2) ** 2;
+            return Math.round(12742 * Math.asin(Math.sqrt(h)) * ROAD_FACTOR * 10) / 10;
+        }
+        function hasDistance() { return !!pin && typeof pin.km === 'number'; }
+        function tierFor(km) {
+            const tier = DELIVERY_TIERS.find(t => km <= t.maxKm);
+            if (tier) return tier;
+            const last = DELIVERY_TIERS[DELIVERY_TIERS.length - 1];
+            const steps = Math.ceil((km - last.maxKm) / FAR_STEP_KM);
+            return { maxKm: last.maxKm + steps * FAR_STEP_KM, freeAt: last.freeAt + steps * FAR_STEP_FREE_AT, fee: last.fee + steps * FAR_STEP_FEE };
+        }
+        // คืน null เมื่อยังคำนวณระยะทางไม่ได้
+        function deliveryFee(goods) {
+            if (!hasDistance()) return null;
+            const t = tierFor(pin.km);
+            return goods >= t.freeAt ? 0 : t.fee;
+        }
+        function feeText(goods) {
+            const fee = deliveryFee(goods);
+            if (fee === null) return '** ยังไม่รวมค่าจัดส่ง (ร้านจะแจ้งให้ทราบ) **';
+            return `ค่าส่ง${pin.estimated ? 'โดยประมาณ' : ''} (${pin.km} กม.): ${fee ? fee + ' บาท' : 'ฟรี'}\nรวมทั้งหมด: ${goods + fee} บาท`;
+        }
+        function setPin(lat, lng, pan) {
+            pin = { lat: lat, lng: lng };
+            if (STORE_LOCATION) { pin.km = estimateKm(STORE_LOCATION, pin); pin.estimated = true; }
+            writeStore(KEY_PIN, { lat: lat, lng: lng });
+            showMarker(pan);
+            updateCartBar();
+            distanceJob = USE_SERVER_DISTANCE ? fetchRoadKm(pin) : null;
+        }
+        async function fetchRoadKm(target) {
+            const abort = new AbortController();
+            const timer = setTimeout(() => abort.abort(), 8000);
+            try {
+                const res = await fetch(ORDER_API_URL, {
+                    method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: abort.signal,
+                    body: JSON.stringify({ action: 'distance', lat: target.lat, lng: target.lng })
+                });
+                const r = await res.json();
+                // ถ้าลูกค้าย้ายหมุดไปแล้ว ผลของหมุดเก่าจะไม่ถูกใช้
+                if (pin === target && r && r.ok === true && r.km > 0) {
+                    pin.km = Math.round(r.km * 10) / 10; pin.estimated = false; updateCartBar();
+                }
+            } catch(e) {
+            } finally { clearTimeout(timer); }
+        }
+        function showMarker(pan) {
+            if (!map) return;
+            const at = [pin.lat, pin.lng];
+            if (!marker) {
+                marker = L.marker(at, { draggable: true }).addTo(map);
+                marker.on('dragend', () => { const p = marker.getLatLng(); pinnedByUser = true; setPin(p.lat, p.lng); });
+            } else {
+                marker.setLatLng(at);
+            }
+            if (pan) map.setView(at, Math.max(map.getZoom(), 15));
+        }
+        function loadMap() {
+            const css = document.createElement('link');
+            css.rel = 'stylesheet';
+            css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+            document.head.appendChild(css);
+            const js = document.createElement('script');
+            js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+            js.onload = initMap;
+            js.onerror = () => {
+                document.getElementById('delivery-map').style.display = 'none';
+                document.getElementById('map-help').innerText = 'โหลดแผนที่ไม่ได้ กรุณาพิมพ์ที่อยู่ในช่องด้านล่างแทนค่ะ';
+            };
+            document.head.appendChild(js);
+        }
+        function initMap() {
+            const center = pin || STORE_LOCATION;
+            map = L.map('delivery-map').setView([center.lat, center.lng], pin ? 15 : STORE_LOCATION ? 13 : 11);
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(map);
+            if (STORE_LOCATION) L.circleMarker([STORE_LOCATION.lat, STORE_LOCATION.lng], { radius: 9, color: '#800020', fillOpacity: 0.9 }).addTo(map).bindTooltip('ร้านปอกใส่ปาก');
+            map.on('click', e => { const p = e.latlng.wrap(); pinnedByUser = true; setPin(p.lat, p.lng); });
+            if (pin) showMarker();
+        }
+        function useMyLocation() {
+            if (!navigator.geolocation) { showToast('เครื่องนี้ไม่รองรับการระบุตำแหน่งค่ะ'); return; }
+            navigator.geolocation.getCurrentPosition(
+                p => { pinnedByUser = true; setPin(p.coords.latitude, p.coords.longitude, true); },
+                () => showToast('เข้าถึงตำแหน่งไม่ได้ กรุณาแตะปักหมุดบนแผนที่ค่ะ'),
+                { enableHighAccuracy: true, timeout: 10000 });
+        }
+        const MENU_CACHE_MAX_AGE = 12 * 60 * 60 * 1000;
+        const KEY_MENU = 'poksai_menu', KEY_CART = 'poksai_cart';
+        let duoMeta = {}, searchTerm = '', searchTimer = null, toastTimer = null;
+        let menuReady = false, menuRefresh = null, menuSignature = '';
+
+        function readStore(key) {
+            try { return JSON.parse(localStorage.getItem(key)); } catch(e) { return null; }
+        }
+        function writeStore(key, value) {
+            try { localStorage.setItem(key, JSON.stringify(value)); } catch(e) {}
+        }
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.innerText = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 3500);
+        }
+        function cartSnapshot() {
+            return { cart: cart, sauces: cartSauces, duos: duoMeta };
+        }
+        // นำตะกร้าที่บันทึกไว้กลับมา แล้วตรวจกับเมนูปัจจุบันด้วย reconcileCart
+        function loadSnapshot(snap) {
+            if (!snap || !snap.cart) return;
+            const copy = JSON.parse(JSON.stringify(snap));
+            cart = copy.cart; cartSauces = copy.sauces || {}; duoMeta = copy.duos || {};
+            Object.keys(duoMeta).forEach(k => { duoCounter = Math.max(duoCounter, Number(k.split('_')[1]) || 0); });
+        }
+        // ตัดสินค้าที่หมด/ถูกลบออกจากตะกร้า และคำนวณกล่องดูโอ้ตามราคาปัจจุบัน
+        function reconcileCart() {
+            let dropped = 0;
+            Object.keys(cart).forEach(id => {
+                let ok;
+                if (id.startsWith('DUO_')) {
+                    const m = duoMeta[id];
+                    const parts = m ? m.ids.map(x => itemDict[x]) : [];
+                    ok = parts.length === 2 && parts.every(p => p && p.available);
+                    if (ok) itemDict[id] = makeDuoItem(id, parts, m.addon, (cartSauces[id] || [])[0]);
+                } else {
+                    ok = !!(itemDict[id] && itemDict[id].available);
+                }
+                if (!ok) { dropped++; delete cart[id]; delete cartSauces[id]; delete duoMeta[id]; }
+            });
+            return dropped;
+        }
+        function makeDuoItem(id, parts, addon, sauce) {
+            const name = `ผลไม้ดูโอ้ (${parts[0].name} + ${parts[1].name}${addon ? ' +น้ำผึ้งมูสลี่' : ''})`;
+            return { id: id, name: name, price: duoPriceFor(parts, addon, sauce), available: true, isDuo: true };
+        }
 
         function esc(v) {
             return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -456,13 +793,41 @@
         const typedByUser = { name: false, addr: false };
         function markTyped(which, el) { typedByUser[which] = String(el.value || '').trim() !== ''; }
 
+        let lockedPhone = '';
+        function lockField(el, value) { el.value = value; el.readOnly = true; }
+        // เปลี่ยนเบอร์: ปลดล็อกและล้างข้อมูลของเบอร์เดิมออก
+        function unlockCustomer() {
+            lockedPhone = '';
+            ['cust-name', 'cust-address'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el.readOnly) { el.readOnly = false; el.value = ''; }
+            });
+            document.getElementById('member-note').style.display = 'none';
+        }
+
         // เบอร์ตรงกับลูกค้าเดิม: เติมชื่อและที่อยู่ให้เลย (ทับค่าที่จำไว้ในเครื่อง/ชื่อโปรไฟล์ LINE) แบบเงียบ ๆ ไม่แสดงข้อความ
         function applyCustomer(c, digits) {
             if (!c) return;
             const nameEl = document.getElementById('cust-name');
             const addrEl = document.getElementById('cust-address');
-            if (c.name && !typedByUser.name) nameEl.value = c.name;
-            if (c.address && !typedByUser.addr) addrEl.value = c.address;
+            // ลูกค้าเก่า: ใช้ข้อมูลในระบบและล็อกช่องไว้ เพื่อไม่ให้เกิดข้อมูลคนเดิมหลายแบบ
+            const savedAddress = stripPinText(c.address);
+            if (c.name) lockField(nameEl, c.name);
+            if (savedAddress) lockField(addrEl, savedAddress);
+            if (c.name || savedAddress) {
+                lockedPhone = digits;
+                document.getElementById('member-note').style.display = 'block';
+            }
+
+            // ออเดอร์เดิมมีลิงก์พิกัดอยู่ในที่อยู่: ปักหมุดให้เลย เว้นแต่ลูกค้าปักเองในรอบนี้แล้ว
+            const found = String(c.address || '').match(/พิกัด: https:\/\/maps\.google\.com\/\?q=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/);
+            if (found && !pinnedByUser) {
+                const lat = Number(found[1]), lng = Number(found[2]);
+                if (!pin || pin.lat.toFixed(6) !== lat.toFixed(6) || pin.lng.toFixed(6) !== lng.toFixed(6)) {
+                    setPin(lat, lng, true);
+                    showToast('ปักหมุดตามที่อยู่จัดส่งครั้งก่อนให้แล้วค่ะ กรุณาตรวจสอบ');
+                }
+            }
         }
 
         // ค้นหาลูกค้าทีละเบอร์ (ไม่โหลดรายชื่อลูกค้าทั้งหมดลงเครื่องผู้ใช้)
@@ -483,6 +848,7 @@
             el.value = formatPhone(el.value);
             const digits = el.value.replace(/\D/g, '');
             clearTimeout(lookupTimer);
+            if (lockedPhone && digits !== lockedPhone) unlockCustomer();
 
             if (digits.length < 9) return;
             if (Object.prototype.hasOwnProperty.call(customerDB, digits)) { applyCustomer(customerDB[digits], digits); return; }
@@ -499,7 +865,15 @@
                 if (p) { document.getElementById('cust-phone').value = formatPhone(p); handlePhoneInput(document.getElementById('cust-phone')); }
             } catch(e) {}
 
-            loadMenu();
+            const savedPin = readStore(KEY_PIN);
+            if (savedPin && typeof savedPin.lat === 'number' && typeof savedPin.lng === 'number') setPin(savedPin.lat, savedPin.lng);
+            loadMap();
+            updateCartBar();
+
+            menuRefresh = loadMenu();
+
+            // LIFF SDK โหลดแบบ defer จึงรอให้พร้อมก่อน โดยไม่ขวางการแสดงเมนู
+            if (document.readyState === 'loading') await new Promise(r => document.addEventListener('DOMContentLoaded', r, { once: true }));
 
             try {
                 await liff.init({ liffId: MY_LIFF_ID });
@@ -510,21 +884,43 @@
             } catch(e) {}
         }
 
+        // แสดงเมนูจากแคชทันที แล้วดึงข้อมูลล่าสุดตามมา
         async function loadMenu() {
+            const cached = readStore(KEY_MENU);
+            if (cached && Date.now() - cached.at < MENU_CACHE_MAX_AGE) {
+                try { applyMenu(cached.data); } catch(e) {}
+            }
             try {
                 const res = await fetch(`${MENU_API_URL}?action=getData&t=${Date.now()}`);
                 const data = await res.json();
                 if (!Array.isArray(data) || data.length === 0) throw new Error('Data empty');
-
-                menuData = data.map(normalizeMenuItem).filter(i => i.id && i.name && i.category !== 'งดจำหน่าย');
-                menuData.forEach(i => { itemDict[i.id] = i; });
-
-                buildExtraPills();
-                renderMenu();
-                setupDuoList();
+                writeStore(KEY_MENU, { at: Date.now(), data: data });
+                applyMenu(data);
             } catch(e) {
-                document.getElementById('menu-container').innerHTML = '<div style="text-align:center; padding:30px; color:#c45858;">ไม่สามารถโหลดรายการสินค้าได้ กรุณารีเฟรชใหม่อีกครั้งค่ะ</div>';
+                if (menuReady) { showToast('อัปเดตเมนูล่าสุดไม่ได้ กำลังแสดงรายการที่บันทึกไว้ค่ะ'); return; }
+                document.getElementById('menu-container').innerHTML = '<div style="text-align:center; padding:30px; color:#800020;">ไม่สามารถโหลดรายการสินค้าได้<br><button class="btn-duo-open" style="margin-top:10px;" onclick="menuRefresh = loadMenu()">ลองใหม่</button></div>';
             }
+        }
+
+        function applyMenu(data) {
+            const signature = JSON.stringify(data);
+            if (signature === menuSignature) return;
+            menuSignature = signature;
+
+            const firstTime = !menuReady;
+            menuData = data.map(normalizeMenuItem).filter(i => i.id && i.name && i.category !== 'งดจำหน่าย');
+            itemDict = {};
+            menuData.forEach(i => { itemDict[i.id] = i; });
+
+            if (firstTime) loadSnapshot(readStore(KEY_CART));
+            const dropped = reconcileCart();
+            menuReady = true;
+            if (dropped) showToast(`นำ ${dropped} รายการที่หมดแล้วออกจากตะกร้าค่ะ`);
+
+            closeDuoModal();
+            buildExtraPills();
+            renderMenu();
+            setupDuoList();
         }
 
         // หมวดที่เพิ่มใหม่ในชีทแต่ยังไม่อยู่ใน CATEGORIES จะต้องไม่หายไปจากหน้าเมนู
@@ -542,8 +938,9 @@
             const bar = document.getElementById('category-filter-bar');
             bar.querySelectorAll('[data-extra="1"]').forEach(n => n.remove());
             getExtraCategories().forEach(cat => {
-                const pill = document.createElement('div');
-                pill.className = 'filter-pill';
+                const pill = document.createElement('button');
+                pill.type = 'button';
+                pill.className = currentFilter === cat ? 'filter-pill active' : 'filter-pill';
                 pill.dataset.extra = '1';
                 pill.dataset.cat = cat;
                 pill.innerText = cat;
@@ -565,21 +962,30 @@
             document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
             if (btn) btn.classList.add('active');
 
-            const duoSec = document.getElementById('duo-section-wrap');
-            duoSec.style.display = (cat === 'all' || cat === 'duo') ? 'block' : 'none';
             renderMenu();
         }
 
+        function handleSearch(value) {
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(() => { searchTerm = value.trim().toLowerCase(); renderMenu(); }, 150);
+        }
+
         function renderMenu() {
+            document.getElementById('duo-section-wrap').style.display =
+                (!searchTerm && (currentFilter === 'all' || currentFilter === 'duo')) ? 'block' : 'none';
+            if (!menuReady) return;
             const container = document.getElementById('menu-container');
             container.innerHTML = '';
-            if (currentFilter === 'duo') { renderDuoCart(); updateCartBar(); return; }
+            // ขณะค้นหา จะค้นจากทุกหมวด
+            const filter = searchTerm ? 'all' : currentFilter;
+            if (filter === 'duo') { renderDuoCart(); updateCartBar(); return; }
 
             let renderedCount = 0;
             CATEGORIES.concat(getExtraCategories()).forEach(cat => {
-                if (currentFilter !== 'all' && currentFilter !== cat) return;
+                if (filter !== 'all' && filter !== cat) return;
 
-                const items = menuData.filter(i => isCategoryMatch(i.category, cat));
+                const items = menuData.filter(i => isCategoryMatch(i.category, cat) &&
+                    (!searchTerm || `${i.name} ${i.detail || ''}`.toLowerCase().includes(searchTerm)));
                 if (items.length > 0) {
                     renderedCount++;
                     buildCategorySection(cat, items);
@@ -587,7 +993,7 @@
             });
 
             if (renderedCount === 0) {
-                container.innerHTML = '<div style="text-align:center; padding:35px 0; color:var(--c-sub);">ไม่มีรายการสินค้าในหมวดหมู่นี้ในขณะนี้ค่ะ</div>';
+                container.innerHTML = `<div style="text-align:center; padding:35px 0; color:var(--c-sub);">${searchTerm ? 'ไม่พบสินค้าที่ค้นหาค่ะ' : 'ไม่มีรายการสินค้าในหมวดหมู่นี้ในขณะนี้ค่ะ'}</div>`;
             }
 
             renderDuoCart();
@@ -682,6 +1088,7 @@
         function closeSauceModal() { document.getElementById('sauce-modal').style.display = 'none'; }
         function selectSauce(s) {
             const id = activeItemId, idx = activeIndex;
+            if (!itemDict[id] || !itemDict[id].available) { closeSauceModal(); return; }
             if (!cart[id] || idx >= cart[id]) cart[id] = (cart[id] || 0) + 1;
             if (!cartSauces[id]) cartSauces[id] = [];
             cartSauces[id][idx] = s;
@@ -730,7 +1137,7 @@
         function checkDuo(id, cb) {
             const it = itemDict[id];
             if (cb.checked) {
-                if (selectedDuo.length >= 2) { cb.checked = false; alert('เลือกได้สูงสุด 2 อย่างต่อกล่องค่ะ'); return; }
+                if (selectedDuo.length >= 2) { cb.checked = false; showToast('เลือกได้สูงสุด 2 อย่างต่อกล่องค่ะ'); return; }
                 selectedDuo.push(it);
             } else {
                 selectedDuo = selectedDuo.filter(i => i.id !== id);
@@ -748,16 +1155,19 @@
         }
 
         // ราคากล่องดูโอ้ (ใช้ร่วมกันทั้งตอนแสดงตัวอย่างและตอนใส่ตะกร้า)
-        function duoPrice() {
+        function duoPriceFor(parts, addon, sauce) {
             let p = 70;
-            const premCount = selectedDuo.filter(i => i.category === PREMIUM_CATEGORY).length;
+            const premCount = parts.filter(i => i.category === PREMIUM_CATEGORY).length;
             if (premCount === 2) p = 120;
             else if (premCount === 1) p = 95;
-            else if (selectedDuo[0].price > 60 || selectedDuo[1].price > 60) p = 85;
+            else if (parts[0].price > 60 || parts[1].price > 60) p = 85;
 
-            if (document.getElementById('duo-addon-check').checked) p += 15;
-            if (selectedDuo.some(i => i.hasSauce)) p += sauceExtra(document.getElementById('duo-sauce-select').value);
+            if (addon) p += 15;
+            if (parts.some(i => i.hasSauce)) p += sauceExtra(sauce);
             return p;
+        }
+        function duoPrice() {
+            return duoPriceFor(selectedDuo, document.getElementById('duo-addon-check').checked, document.getElementById('duo-sauce-select').value);
         }
 
         function calcDuoPrice() {
@@ -776,15 +1186,13 @@
 
         function addDuoToCart() {
             if (selectedDuo.length !== 2) return;
-            const p = duoPrice();
             const withAddon = document.getElementById('duo-addon-check').checked;
             const hasSauce = selectedDuo.some(i => i.hasSauce);
             const sauceVal = hasSauce ? document.getElementById('duo-sauce-select').value : '';
 
             const duoId = 'DUO_' + (++duoCounter);
-            const title = `ผลไม้ดูโอ้ (${selectedDuo[0].name} + ${selectedDuo[1].name}${withAddon ? ' +น้ำผึ้งมูสลี่' : ''})`;
-
-            itemDict[duoId] = { id: duoId, name: title, price: p, available: true, isDuo: true };
+            itemDict[duoId] = makeDuoItem(duoId, selectedDuo, withAddon, sauceVal);
+            duoMeta[duoId] = { ids: selectedDuo.map(i => i.id), addon: withAddon };
             cart[duoId] = 1;
             if (sauceVal && !sauceVal.includes('ไม่รับ')) cartSauces[duoId] = [sauceVal];
 
@@ -817,7 +1225,7 @@
         }
 
         function deleteDuo(id) {
-            delete cart[id]; delete itemDict[id]; delete cartSauces[id];
+            delete cart[id]; delete itemDict[id]; delete cartSauces[id]; delete duoMeta[id];
             renderDuoCart(); updateCartBar();
         }
 
@@ -827,21 +1235,70 @@
             buildCartLines().forEach(l => { sum += l.price * l.qty; });
             document.getElementById('total-qty').innerText = qty;
             document.getElementById('total-price').innerText = sum + ' บาท';
+
+            const tier = hasDistance() ? tierFor(pin.km) : null;
+            document.getElementById('ship-hint').innerText = sum > 0 && sum < MIN_DELIVERY ? `อีก ${MIN_DELIVERY - sum}฿ ถึงขั้นต่ำออกส่ง`
+                : !tier ? (pin ? 'ร้านจะแจ้งค่าส่งให้ทราบ' : 'ปักหมุดเพื่อคำนวณค่าส่ง')
+                : sum >= tier.freeAt ? `🎉 ส่งฟรี (${pin.km} กม.)`
+                : `ค่าส่ง ${tier.fee}฿ · อีก ${tier.freeAt - sum}฿ ส่งฟรี`;
+            document.getElementById('ship-fill').style.width = Math.min(100, sum / (tier ? tier.freeAt : MIN_DELIVERY) * 100) + '%';
+            document.getElementById('fee-summary').innerText = !pin ? 'ปักหมุดเพื่อดูค่าจัดส่ง'
+                : `ค่าสินค้า: ${sum} บาท\n${feeText(sum)}`;
+
+            // บันทึกเฉพาะหลังโหลดเมนูแล้ว ไม่เช่นนั้นจะเขียนทับตะกร้าเดิมด้วยตะกร้าว่าง
+            if (menuReady) writeStore(KEY_CART, cartSnapshot());
+            if (document.getElementById('cart-modal').style.display === 'flex') renderCartModal();
         }
 
+        function openCartModal() {
+            renderCartModal();
+            document.getElementById('cart-modal').style.display = 'flex';
+        }
+        function closeCartModal() { document.getElementById('cart-modal').style.display = 'none'; }
+        function renderCartModal() {
+            let html = '';
+            Object.keys(cart).forEach(id => {
+                const it = itemDict[id];
+                if (!it) return;
+                const q = cart[id];
+                const idArg = `decodeURIComponent('${enc(id)}')`;
+                const sauces = it.isDuo ? (cartSauces[id] || []) : it.hasSauce ? getSauces(id, q) : [];
+                const unit = it.isDuo ? [it.price] : it.hasSauce ? sauces.map(s => it.price + sauceExtra(s)) : Array(q).fill(it.price);
+                const lineTotal = unit.reduce((a, b) => a + b, 0);
+                const controls = it.isDuo
+                    ? `<button type="button" class="btn-duo-delete" onclick="deleteDuo(${idArg})">ลบ</button>`
+                    : `<button type="button" class="qty-btn" aria-label="ลด" onclick="minusItem(${idArg})">-</button><b>${q}</b><button type="button" class="qty-btn" aria-label="เพิ่ม" onclick="addItem(${idArg})">+</button>`;
+                html += `<div class="cart-line">
+                    <div class="cart-line-main">
+                        <div><div class="duo-cart-title">${esc(it.name)}</div><div class="duo-cart-sub">${lineTotal} บาท</div></div>
+                        <div class="cart-line-qty">${controls}</div>
+                    </div>
+                    ${sauces.length ? `<div class="product-desc">น้ำจิ้ม: ${esc(sauces.join(', '))}</div>` : ''}
+                </div>`;
+            });
+            document.getElementById('cart-lines').innerHTML = html || '<div style="text-align:center; padding:20px 0; color:var(--c-sub);">ยังไม่มีสินค้าในตะกร้าค่ะ</div>';
+        }
+
+        // ต้องเปิดหน้าต่างใหม่ในจังหวะที่กดปุ่มเลย ถ้ารอคัดลอกเสร็จก่อน บางเบราว์เซอร์ (เช่น iOS) จะบล็อก
         function copyAndOpenFacebook() {
             if (navigator.clipboard && clipboardText) {
-                navigator.clipboard.writeText(clipboardText).then(() => {
-                    alert('คัดลอกรายการสั่งซื้อแล้ว กำลังเปิดห้องแชท Facebook ให้แตะ "วาง (Paste)" ส่งให้แอดมินนะคะ');
-                    window.open(FB_PAGE_URL, '_blank');
-                }).catch(() => window.open(FB_PAGE_URL, '_blank'));
+                navigator.clipboard.writeText(clipboardText)
+                    .then(() => showToast('คัดลอกแล้ว แตะ "วาง" ในแชทส่งให้แอดมินนะคะ'))
+                    .catch(() => showToast('คัดลอกไม่สำเร็จ กรุณากดค้างที่ข้อความเพื่อคัดลอกค่ะ'));
             } else {
-                window.open(FB_PAGE_URL, '_blank');
+                showToast('กรุณากดค้างที่ข้อความเพื่อคัดลอกค่ะ');
             }
+            window.open(FB_PAGE_URL, '_blank');
         }
         function closeSuccessModal() {
             document.getElementById('order-success-modal').style.display = 'none';
-            cart = {}; cartSauces = {}; renderMenu();
+        }
+        // ล้างตะกร้าเมื่อร้านได้รับออเดอร์แล้วเท่านั้น
+        function finishOrder() {
+            Object.keys(duoMeta).forEach(k => delete itemDict[k]);
+            cart = {}; cartSauces = {}; duoMeta = {};
+            document.getElementById('cust-note').value = '';
+            renderMenu();
         }
 
         // ส่งเข้าชีทแบบ POST (text/plain ไม่มี preflight) แล้วอ่านผลจริง
@@ -892,20 +1349,21 @@
                         txt(`${l.price * l.qty} บาท`, { size: 'sm', weight: 'bold', align: 'end', flex: 2, wrap: false })
                     ]
                 }];
-                if (l.sauces && l.sauces.length) rowContents.push(txt('น้ำจิ้ม: ' + l.sauces.join(', '), { size: 'xs', color: '#8a8f98' }));
+                if (l.sauces && l.sauces.length) rowContents.push(txt('น้ำจิ้ม: ' + l.sauces.join(', '), { size: 'xs', color: '#85646A' }));
                 itemRows.push({ type: 'box', layout: 'vertical', spacing: 'xs', margin: 'md', contents: rowContents });
             });
 
             const info = [
                 txt(`ลูกค้า: คุณ ${o.name}`, { size: 'sm', weight: 'bold' }),
-                txt(`เบอร์โทรศัพท์: ${o.phone}`, { size: 'xs', color: '#555555', margin: 'xs' }),
-                txt(`สถานที่จัดส่ง: ${o.address}`, { size: 'xs', color: '#555555', margin: 'xs' })
+                txt(`เบอร์โทรศัพท์: ${o.phone}`, { size: 'xs', color: '#3D1119', margin: 'xs' }),
+                txt(`สถานที่จัดส่ง: ${o.address}`, { size: 'xs', color: '#3D1119', margin: 'xs' })
             ];
-            if (o.note) info.push(txt(`หมายเหตุ: ${o.note}`, { size: 'xs', color: '#555555', margin: 'xs' }));
+            if (o.note) info.push(txt(`หมายเหตุ: ${o.note}`, { size: 'xs', color: '#3D1119', margin: 'xs' }));
 
-            const footer = [txt('** ยังไม่รวมค่าจัดส่ง **', { size: 'xs', color: '#8a8f98', align: 'center' })];
-            if (o.orderId) footer.push(txt(`รหัสออเดอร์: ${o.orderId}`, { size: 'xs', color: '#8a8f98', align: 'center', margin: 'xs' }));
-            footer.push(txt('รบกวนรอทางร้านยืนยันคำสั่งซื้อค่ะ', { size: 'xs', color: '#8a8f98', align: 'center', margin: 'xs' }));
+            const footer = [txt(o.feeText, { size: 'sm', weight: 'bold', align: 'center' }),
+                txt('ร้านจะแจ้งรอบจัดส่งให้ทราบ', { size: 'xs', color: '#85646A', align: 'center', margin: 'xs' })];
+            if (o.orderId) footer.push(txt(`รหัสออเดอร์: ${o.orderId}`, { size: 'xs', color: '#85646A', align: 'center', margin: 'xs' }));
+            footer.push(txt('รบกวนรอทางร้านยืนยันคำสั่งซื้อค่ะ', { size: 'xs', color: '#85646A', align: 'center', margin: 'xs' }));
 
             return {
                 type: 'flex',
@@ -913,10 +1371,10 @@
                 contents: {
                     type: 'bubble', size: 'mega',
                     header: {
-                        type: 'box', layout: 'vertical', backgroundColor: '#DE7272', paddingAll: '16px',
+                        type: 'box', layout: 'vertical', backgroundColor: '#800020', paddingAll: '16px',
                         contents: [
                             txt('ปอกใส่ปาก', { color: '#ffffff', weight: 'bold', size: 'xl', align: 'center' }),
-                            txt('รายการสั่งซื้อสินค้าออนไลน์', { color: '#FFF1F1', size: 'xs', align: 'center', margin: 'xs' })
+                            txt('รายการสั่งซื้อสินค้าออนไลน์', { color: '#F3E6D5', size: 'xs', align: 'center', margin: 'xs' })
                         ]
                     },
                     body: {
@@ -927,7 +1385,7 @@
                                 type: 'box', layout: 'horizontal', margin: 'lg',
                                 contents: [
                                     txt('รวมค่าสินค้า', { weight: 'bold', size: 'md', flex: 3, gravity: 'center' }),
-                                    txt(`${o.total} บาท`, { weight: 'bold', size: 'xl', color: '#C94F4F', align: 'end', flex: 4, wrap: false })
+                                    txt(`${o.total} บาท`, { weight: 'bold', size: 'xl', color: '#800020', align: 'end', flex: 4, wrap: false })
                                 ]
                             }
                         ])
@@ -938,16 +1396,28 @@
         }
 
         async function doSubmitOrder() {
-            if (!Object.keys(cart).length) { alert('กรุณาเลือกสินค้าอย่างน้อย 1 รายการค่ะ'); return; }
+            if (!Object.keys(cart).length) { showToast('กรุณาเลือกสินค้าอย่างน้อย 1 รายการค่ะ'); return; }
+
+            // รอราคา/สต็อกล่าสุดก่อนส่ง ถ้ายอดเปลี่ยนให้ลูกค้าตรวจอีกครั้ง
+            const before = JSON.stringify(buildCartLines());
+            await menuRefresh;
+            if (JSON.stringify(buildCartLines()) !== before) {
+                showToast('ราคาหรือสต็อกมีการอัปเดต กรุณาตรวจตะกร้าอีกครั้งค่ะ');
+                openCartModal();
+                return;
+            }
 
             const phone = document.getElementById('cust-phone').value.trim();
             const name = document.getElementById('cust-name').value.trim();
             const address = document.getElementById('cust-address').value.trim();
             const note = document.getElementById('cust-note').value.trim();
 
-            if (!phone || phone.replace(/\D/g, '').length < 9) { alert('กรุณากรอกเบอร์โทรศัพท์ให้ถูกต้อง'); document.getElementById('cust-phone').focus(); return; }
-            if (!name) { alert('กรุณากรอกชื่อลูกค้า'); document.getElementById('cust-name').focus(); return; }
-            if (!address) { alert('กรุณากรอกสถานที่จัดส่ง'); document.getElementById('cust-address').focus(); return; }
+            if (!phone || phone.replace(/\D/g, '').length < 9) { showToast('กรุณากรอกเบอร์โทรศัพท์ให้ถูกต้อง'); document.getElementById('cust-phone').focus(); return; }
+            if (!name) { showToast('กรุณากรอกชื่อลูกค้า'); document.getElementById('cust-name').focus(); return; }
+            if (!pin && map) { showToast('กรุณาปักหมุดจุดจัดส่งค่ะ'); document.getElementById('delivery-map').scrollIntoView({ block: 'center' }); return; }
+            if (!pin && !address) { showToast('กรุณากรอกสถานที่จัดส่ง'); document.getElementById('cust-address').focus(); return; }
+            await distanceJob;
+            const place = [address, pin ? `พิกัด: https://maps.google.com/?q=${pin.lat.toFixed(6)},${pin.lng.toFixed(6)}` : ''].filter(Boolean).join(' | ');
 
             try {
                 localStorage.setItem('poksai_name', name);
@@ -956,7 +1426,7 @@
             } catch(e) {}
 
             const lines = buildCartLines();
-            if (!lines.length) { alert('กรุณาเลือกสินค้าอย่างน้อย 1 รายการค่ะ'); return; }
+            if (!lines.length) { showToast('กรุณาเลือกสินค้าอย่างน้อย 1 รายการค่ะ'); return; }
 
             let total = 0;
             let itemsText = '';
@@ -970,8 +1440,11 @@
             const isLiff = (typeof liff !== 'undefined' && liff.isInClient() && liff.isLoggedIn());
             const channel = isLiff ? 'LINE' : 'Web / Facebook';
 
+            const delivery = feeText(total);
+            // ค่าส่งใส่ไว้ในหมายเหตุด้วย ร้านจึงเห็นได้โดยไม่ต้องแก้หลังบ้าน
             const cloud = await sendOrderToCloud({
-                name: name, phone: phone, address: address, note: note, channel: channel,
+                name: name, phone: phone, address: place, note: [delivery.replace('\n', ' / '), note].filter(Boolean).join(' | '), channel: channel,
+                location: pin ? { lat: pin.lat, lng: pin.lng } : null, distanceKm: hasDistance() ? pin.km : null, deliveryFee: deliveryFee(total),
                 items: lines.map(l => ({ id: l.id, name: l.name, price: l.price, qty: l.qty, sauces: l.sauces }))
             });
             if (cloud.ok && Number(cloud.total) !== total) {
@@ -981,22 +1454,23 @@
             const refLine = cloud.ok ? `รหัสออเดอร์: ${cloud.orderId}\n` : '';
             const msgBody = `ลูกค้า: คุณ ${name}\n`
                           + `เบอร์โทร: ${phone}\n`
-                          + `สถานที่ส่ง: ${address}\n`
+                          + `สถานที่ส่ง: ${place}\n`
                           + (note ? `หมายเหตุ: ${note}\n` : '')
                           + `--------------------\n`
                           + `${itemsText}`
                           + `--------------------\n`
                           + `ยอดรวมค่าสินค้า: ${total} บาท\n`
-                          + `** ยังไม่รวมค่าจัดส่ง **\n`
+                          + `${delivery}\n`
                           + refLine
                           + `รบกวนรอทางร้านยืนยันคำสั่งซื้อค่ะ`;
             const fullMsg = `🍉 ใบสั่งซื้อร้าน ปอกใส่ปาก\n` + msgBody;
 
             if (isLiff) {
-                const flexMsg = buildFlexOrder({ name: name, phone: phone, address: address, note: note, lines: lines, total: total, orderId: cloud.ok ? cloud.orderId : '' });
+                const flexMsg = buildFlexOrder({ name: name, phone: phone, address: place, note: note, feeText: delivery, lines: lines, total: total, orderId: cloud.ok ? cloud.orderId : '' });
                 for (const msg of [flexMsg, { type: 'text', text: fullMsg }]) {
                     try {
                         await liff.sendMessages([msg]);
+                        finishOrder();
                         alert('ส่งรายการสั่งซื้อเรียบร้อยแล้ว');
                         liff.closeWindow();
                         return;
@@ -1005,6 +1479,7 @@
             }
 
             clipboardText = fullMsg;
+            document.getElementById('order-fee-line').innerText = delivery;
             document.getElementById('order-clipboard-box').innerText = clipboardText;
 
             const warn = document.getElementById('order-cloud-warning');
@@ -1018,7 +1493,25 @@
                 warn.style.display = 'block';
             }
             document.getElementById('order-success-modal').style.display = 'flex';
+            if (cloud.ok) finishOrder();
         }
+
+        // ปิดหน้าต่างเลือกด้วยการแตะพื้นหลังหรือกด Esc (ยกเว้นหน้าสั่งซื้อสำเร็จ)
+        function closeFeeModal() { document.getElementById('fee-modal').style.display = 'none'; }
+        const DISMISSABLE = { 'sauce-modal': closeSauceModal, 'duo-modal': closeDuoModal, 'cart-modal': closeCartModal, 'fee-modal': closeFeeModal };
+        Object.entries(DISMISSABLE).forEach(([id, close]) => {
+            document.getElementById(id).addEventListener('click', e => { if (e.target.id === id) close(); });
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key !== 'Escape') return;
+            const id = ['sauce-modal', 'duo-modal', 'cart-modal', 'fee-modal'].find(m => document.getElementById(m).style.display === 'flex');
+            if (id) DISMISSABLE[id]();
+        });
+
+        document.getElementById('menu-container').addEventListener('click', e => {
+            const desc = e.target.closest('.product-desc');
+            if (desc) desc.classList.toggle('open');
+        });
 
         initApp();
     </script>
