@@ -1734,7 +1734,7 @@
         const GIFT_CATEGORIES = ['เมนูแนะนำตามฤดูกาล', 'ผลไม้นำเข้าพรีเมี่ยม', 'เมนูผลไม้ทานเพลิน', 'เมนูผลไม้สุขภาพ'];
         let setMeta = {}, setCounter = 0;
         // สิ่งที่ลูกค้าเลือกไว้ (เก็บไว้ตลอดการย้อนกลับ/ปิดหน้าต่าง)
-        const GIFT_MIN = 3, GIFT_MAX = 6; // กล่องต่อเซ็ต (บรรจุภัณฑ์ใส่ได้สูงสุด 6)
+        const GIFT_MIN = 2, GIFT_MAX = 6; // กล่องต่อเซ็ต (บรรจุภัณฑ์ใส่ได้สูงสุด 6)
         let gift = { step: 'fruit', counts: {}, sauces: {}, pack: '', card: '' };
 
         function isPackaging(i) { return String(i.category || '').includes('บริการเสริม'); }
