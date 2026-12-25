@@ -489,12 +489,13 @@
             <input type="search" class="search-input" id="menu-search" placeholder="ค้นหาผลไม้..." aria-label="ค้นหาผลไม้" oninput="handleSearch(this.value)">
             <div class="category-filter-wrap" id="category-filter-bar">
                 <button type="button" class="filter-pill active" onclick="setCategoryFilter('all', this)">ทั้งหมด</button>
-                <button type="button" class="filter-pill" onclick="setCategoryFilter('เมนูแนะนำตามฤดูกาล', this)">เมนูแนะนำตามฤดูกาล</button>
+                <button type="button" class="filter-pill" onclick="setCategoryFilter('แนะนำตามฤดูกาล', this)">แนะนำตามฤดูกาล</button>
                 <button type="button" class="filter-pill" onclick="setCategoryFilter('ผลไม้นำเข้าพรีเมี่ยม', this)">ผลไม้นำเข้าพรีเมี่ยม</button>
-                <button type="button" class="filter-pill" onclick="setCategoryFilter('เมนูผลไม้ทานเพลิน', this)">เมนูผลไม้ทานเพลิน</button>
+                <button type="button" class="filter-pill" onclick="setCategoryFilter('ผลไม้ทานเพลิน', this)">ผลไม้ทานเพลิน</button>
                 <button type="button" class="filter-pill" onclick="setCategoryFilter('เมนูผลไม้สุขภาพ', this)">เมนูผลไม้สุขภาพ</button>
-                <button type="button" class="filter-pill" onclick="setCategoryFilter('เมนูแซ่บๆ', this)">เมนูแซ่บๆ</button>
+                <button type="button" class="filter-pill" onclick="setCategoryFilter('เมนูแซ่บ ๆ', this)">เมนูแซ่บ ๆ</button>
                 <button type="button" class="filter-pill" onclick="setCategoryFilter('duo', this)">กล่องดูโอ้</button>
+                <button type="button" class="filter-pill" onclick="setCategoryFilter('Pre-Order (ต้องสั่งล่วงหน้า)', this)">Pre-Order (ต้องสั่งล่วงหน้า)</button>
                 <button type="button" class="filter-pill" onclick="setCategoryFilter('พริกเกลือและน้ำจิ้ม', this)">พริกเกลือและน้ำจิ้ม</button>
                 <button type="button" class="filter-pill" id="gift-pill" onclick="openSpecial('gift', this)"><span aria-hidden="true">🎁</span> เซตผลไม้ของขวัญ<em id="special-gift-price" hidden></em></button>
             </div>
@@ -734,13 +735,17 @@
         const FB_PAGE_URL = 'https://m.me/poksai.pak';
 
         const CATEGORIES = [
-            'เมนูแนะนำตามฤดูกาล',
+            'แนะนำตามฤดูกาล',
             'ผลไม้นำเข้าพรีเมี่ยม',
-            'เมนูผลไม้ทานเพลิน',
+            'ผลไม้ทานเพลิน',
             'เมนูผลไม้สุขภาพ',
-            'เมนูแซ่บๆ',
+            'เมนูแซ่บ ๆ',
+            'Pre-Order (ต้องสั่งล่วงหน้า)',
             'พริกเกลือและน้ำจิ้ม'
         ];
+        // เทียบชื่อหมวดโดยไม่สนช่องว่างและคำว่า "เมนู" นำหน้า กันปุ่มซ้ำเมื่อชื่อในชีทต่างไปเล็กน้อย
+        const catKey = c => String(c || '').replace(/\s+/g, '').replace(/^เมนู/, '');
+        const canonicalCategory = c => CATEGORIES.find(k => catKey(k) === catKey(c)) || c;
 
         let menuData = [], itemDict = {}, cart = {}, cartSauces = {};
         let activeItemId = '', activeIndex = 0;
@@ -944,7 +949,7 @@
                 id: String(i.id == null ? '' : i.id).trim(),
                 name: String(i.name == null ? '' : i.name).trim(),
                 price: Number(i.price) || 0,
-                category: String(i.category == null ? '' : i.category).trim(),
+                category: canonicalCategory(String(i.category == null ? '' : i.category).trim()),
                 available: toBool(i.available),
                 hasSauce: toBool(i.hasSauce)
             });
@@ -1111,7 +1116,7 @@
             menuSignature = signature;
 
             const firstTime = !menuReady;
-            menuData = data.map(normalizeMenuItem).filter(i => i.id && i.name && i.category !== 'งดจำหน่าย');
+            menuData = data.map(normalizeMenuItem).filter(i => i.id && i.name && i.category !== 'งดจำหน่าย' && i.category !== 'หมดฤดูกาลแล้ว');
             itemDict = {};
             menuData.forEach(i => { itemDict[i.id] = i; });
 
@@ -1131,7 +1136,7 @@
         function getExtraCategories() {
             const extra = [];
             menuData.forEach(i => {
-                if (!i.category || isPackaging(i)) return;
+                if (!i.category || isPackaging(i) || i.category === 'กล่องดูโอ้') return;
                 if (CATEGORIES.some(c => isCategoryMatch(i.category, c))) return;
                 if (!extra.includes(i.category)) extra.push(i.category);
             });
@@ -1731,7 +1736,7 @@
         }
 
         // ===== เซตผลไม้ของขวัญ =====
-        const GIFT_CATEGORIES = ['เมนูแนะนำตามฤดูกาล', 'ผลไม้นำเข้าพรีเมี่ยม', 'เมนูผลไม้ทานเพลิน', 'เมนูผลไม้สุขภาพ'];
+        const GIFT_CATEGORIES = ['แนะนำตามฤดูกาล', 'ผลไม้นำเข้าพรีเมี่ยม', 'ผลไม้ทานเพลิน', 'เมนูผลไม้สุขภาพ'];
         let setMeta = {}, setCounter = 0;
         // สิ่งที่ลูกค้าเลือกไว้ (เก็บไว้ตลอดการย้อนกลับ/ปิดหน้าต่าง)
         const GIFT_MIN = 2, GIFT_MAX = 6; // กล่องต่อเซ็ต (บรรจุภัณฑ์ใส่ได้สูงสุด 6)
@@ -1739,7 +1744,7 @@
 
         function isPackaging(i) { return String(i.category || '').includes('บริการเสริม'); }
         function giftFruits() { return menuData.filter(i => i.available && GIFT_CATEGORIES.includes(i.category)); }
-        function giftPacks() { return menuData.filter(i => i.available && isPackaging(i) && ['9', '10', '11'].includes(i.id)); }
+        function giftPacks() { return menuData.filter(i => i.available && isPackaging(i)); }
         function shortFruit(name) { return name.replace(/\s*\(เลือกน้ำจิ้มได้\)/, '').replace(/\s*พร้อมทาน$/, '').trim(); }
         function shortPack(name) { return name.split(/\s*[(+]/)[0].trim(); }
 
